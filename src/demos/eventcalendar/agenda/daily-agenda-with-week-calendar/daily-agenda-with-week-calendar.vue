@@ -18,7 +18,7 @@ const isToastOpen = ref(false)
 
 const myView = {
   calendar: { type: 'week' },
-  agenda: { type: 'day' }
+  agenda: { type: 'day', swipe: true }
 }
 
 function handleEventClick(args) {
