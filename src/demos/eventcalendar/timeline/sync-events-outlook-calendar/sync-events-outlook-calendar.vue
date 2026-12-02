@@ -79,7 +79,10 @@ function toggleCalendars(ev, calendarId) {
         })
         myEvents.value = [...myEvents.value, ...events]
       })
-      .catch(onError)
+      .catch((error) => {
+        isLoading.value = false
+        onError(error)
+      })
   } else {
     myResources.value = myResources.value.filter((item) => item.id !== calendarId)
     calendarIds.value = calendarIds.value.filter((id) => id !== calendarId)
@@ -125,7 +128,10 @@ function handlePageLoading(args) {
           myEvents.value = events
           isLoading.value = false
         })
-        .catch(onError)
+        .catch((error) => {
+          isLoading.value = false
+          onError(error)
+        })
     }
   }, 200)
 }
@@ -276,7 +282,10 @@ onMounted(() => {
         myEvents.value = events
         isLoading.value = false
       })
-      .catch(onError)
+      .catch((error) => {
+        isLoading.value = false
+        onError(error)
+      })
   }
 
   const onSignedOut = () => {

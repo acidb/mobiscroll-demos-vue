@@ -73,7 +73,10 @@ function toggleCalendars(ev, calendarId) {
       isLoading.value = false
       myEvents.value = events
     })
-    .catch(onError)
+    .catch((error) => {
+      isLoading.value = false
+      onError(error)
+    })
 }
 
 function logOut() {
@@ -103,7 +106,10 @@ function handlePageLoading(args) {
           isLoading.value = false
           myEvents.value = events
         })
-        .catch(onError)
+        .catch((error) => {
+          isLoading.value = false
+          onError(error)
+        })
     }
   }, 200)
 }
@@ -223,7 +229,10 @@ onMounted(() => {
         myEvents.value = events
         isLoading.value = false
       })
-      .catch(onError)
+      .catch((error) => {
+        isLoading.value = false
+        onError(error)
+      })
   }
 
   const onSignedOut = () => {
