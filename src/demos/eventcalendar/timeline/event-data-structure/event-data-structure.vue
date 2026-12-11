@@ -3,6 +3,7 @@ import {
   MbscButton,
   MbscEventcalendar,
   MbscPage,
+  MbscToast,
   setOptions /* localeImport */
 } from '@mobiscroll/vue'
 import { ref } from 'vue'
