@@ -155,7 +155,7 @@ function divChange(event) {
               @change="regChange"
             />
             <MbscSelect
-              :data="getData(null, null)"
+              :data="divData"
               :touchUi="false"
               :disabled="divDisabled"
               label="Division"
@@ -163,10 +163,10 @@ function divChange(event) {
               @change="divChange"
             />
             <MbscSelect
-              :data="getData(null, null)"
+              :data="subData"
               :touchUi="false"
               :disabled="subDisabled"
-              label="Subivision"
+              label="Subdivision"
               placeholder="Please select..."
             />
           </div>
