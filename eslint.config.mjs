@@ -21,10 +21,9 @@ export default [
       'capitalized-comments': [
         'warn',
         'always',
-        { ignorePattern: 'theme,?$|locale,?$|localeImport' }
+        { ignoreConsecutiveComments: true, ignorePattern: 'theme,?$|locale,?$|localeImport' }
       ],
       'import/order': ['warn', { alphabetize: { order: 'asc', caseInsensitive: true } }],
-      'no-useless-assignment': 'off',
       'no-var': 'warn',
       'one-var': ['warn', 'never'],
       'prefer-arrow-callback': 'warn',

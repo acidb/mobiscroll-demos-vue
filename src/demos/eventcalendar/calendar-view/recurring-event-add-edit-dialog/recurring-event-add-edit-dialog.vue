@@ -357,8 +357,8 @@ function getWeekDayNum(date) {
 }
 
 function deleteRecurringEvent() {
-  let currentExceptions = []
-  let followingExceptions = []
+  let currentExceptions
+  let followingExceptions
   switch (recurringEditMode.value) {
     case 'current':
     default:

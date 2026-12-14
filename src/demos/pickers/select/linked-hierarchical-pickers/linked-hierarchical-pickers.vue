@@ -110,7 +110,7 @@ const divData = ref([])
 const subData = ref([])
 
 function getData(region, division) {
-  let arr = []
+  let arr
 
   if (division) {
     arr = subdivisions[division]
