@@ -17,7 +17,7 @@ const toastMessage = ref('')
 const isToastOpen = ref(false)
 
 const myView = {
-  scheduler: { type: 'week' }
+  scheduler: { type: 'week', swipe: true }
 }
 
 function handleEventClick(args) {

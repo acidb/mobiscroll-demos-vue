@@ -24,7 +24,8 @@ const calHeight = ref('auto')
 const myView = ref({
   calendar: {
     type: 'month',
-    size: 3
+    size: 3,
+    labels: true
   }
 })
 
@@ -34,7 +35,8 @@ function changeView() {
       myView.value = {
         calendar: {
           type: 'month',
-          size: 3
+          size: 3,
+          labels: true
         }
       }
       calHeight.value = 'auto'
@@ -42,7 +44,8 @@ function changeView() {
     case 'year':
       myView.value = {
         calendar: {
-          type: 'year'
+          type: 'year',
+          labels: true
         }
       }
       calHeight.value = '100%'
@@ -62,7 +65,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <MbscEventcalendar :data="myEvents" :view="myView" :height="calHeight">
+  <MbscEventcalendar
+    :data="myEvents"
+    :view="myView"
+    :height="calHeight"
+    :dragToCreate="true"
+    :dragToMove="true"
+    :dragToResize="true"
+  >
     <template #header>
       <MbscCalendarNav />
       <div class="quarter-year-header-picker">

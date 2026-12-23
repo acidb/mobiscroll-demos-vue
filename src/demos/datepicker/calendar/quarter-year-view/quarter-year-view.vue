@@ -50,7 +50,7 @@ function changeView() {
 }
 
 function handlePageChange(args) {
-  let type = ''
+  let type
   if (calType.value === 'year') {
     type = 'year'
   } else {

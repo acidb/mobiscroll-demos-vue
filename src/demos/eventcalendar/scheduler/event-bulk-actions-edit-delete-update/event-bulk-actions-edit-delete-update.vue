@@ -96,8 +96,7 @@ function deleteSelectedEvents() {
 }
 
 function updateSelectedEvents() {
-  const events =
-    mySelectedEvents.value.length === 0 ? [mySelectedEvents.value] : mySelectedEvents.value
+  const events = mySelectedEvents.value
   let eventsToUpdate = [...myEvents.value]
 
   for (const event of events) {

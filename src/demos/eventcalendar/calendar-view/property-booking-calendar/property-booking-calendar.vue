@@ -136,6 +136,42 @@ function customDefaultEvent(args) {
     end
   }
 }
+
+// A night is booked when a reservation spans the midnight following the given day
+function getWeekSummary(args) {
+  const events = args.events || []
+  const day = new Date(args.startDate)
+  let nights = 0
+  let bookedNights = 0
+  let checkIns = 0
+
+  while (day <= args.endDate) {
+    const midnight = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1)
+    const isBooked = events.some(
+      (ev) => new Date(ev.start) < midnight && new Date(ev.end) > midnight
+    )
+    nights++
+    bookedNights += isBooked ? 1 : 0
+    day.setDate(day.getDate() + 1)
+  }
+
+  events.forEach((ev) => {
+    const start = new Date(ev.start)
+    if (start >= args.startDate && start < day) {
+      checkIns++
+    }
+  })
+
+  const occupancy = nights ? Math.round((bookedNights / nights) * 100) : 0
+
+  return {
+    bookedNights,
+    checkIns,
+    level: occupancy >= 70 ? 'high' : occupancy >= 40 ? 'medium' : 'low',
+    nights,
+    occupancy
+  }
+}
 </script>
 
 <template>
@@ -163,6 +199,28 @@ function customDefaultEvent(args) {
         <span>{{ event.title }}</span>
       </div>
     </template>
+    <template #calendarSidebarEndHeader>
+      <div class="mds-booking-summary-header">Occupancy</div>
+    </template>
+    <template #calendarSidebarEnd="row">
+      <div class="mds-booking-summary">
+        <div class="mds-booking-summary-value">{{ getWeekSummary(row).occupancy }}%</div>
+        <div class="mds-booking-summary-bar">
+          <div
+            :class="'mds-booking-summary-fill mds-booking-summary-' + getWeekSummary(row).level"
+            :style="{ width: getWeekSummary(row).occupancy + '%' }"
+          ></div>
+        </div>
+        <div class="mds-booking-summary-detail">
+          {{ getWeekSummary(row).bookedNights }}/{{ getWeekSummary(row).nights }} nights
+        </div>
+        <div class="mds-booking-summary-detail">
+          {{ getWeekSummary(row).checkIns }} check-in{{
+            getWeekSummary(row).checkIns === 1 ? '' : 's'
+          }}
+        </div>
+      </div>
+    </template>
   </MbscEventcalendar>
   <MbscToast
     message="Reservations cannot overlap"
@@ -186,5 +244,50 @@ function customDefaultEvent(args) {
   margin-right: 8px;
   width: 24px;
   height: 24px;
+}
+
+.mds-booking-summary-header {
+  font-weight: 600;
+  text-align: center;
+}
+
+.mds-booking-summary {
+  text-align: center;
+}
+
+.mds-booking-summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mds-booking-summary-bar {
+  height: 4px;
+  margin: 4px 0 6px 0;
+  border-radius: 2px;
+  background: rgba(128, 128, 128, 0.2);
+  overflow: hidden;
+}
+
+.mds-booking-summary-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.mds-booking-summary-high {
+  background: #34a853;
+}
+
+.mds-booking-summary-medium {
+  background: #f9a825;
+}
+
+.mds-booking-summary-low {
+  background: #e53935;
+}
+
+.mds-booking-summary-detail {
+  opacity: 0.7;
+  line-height: 1.5;
 }
 </style>

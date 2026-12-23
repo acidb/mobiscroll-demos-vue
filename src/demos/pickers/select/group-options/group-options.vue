@@ -1,5 +1,5 @@
 <script setup>
-import { MbscSelect, setOptions /* localeImport */ } from '@mobiscroll/vue'
+import { MbscPage, MbscSelect, setOptions /* localeImport */ } from '@mobiscroll/vue'
 
 setOptions({
   // theme
@@ -44,7 +44,7 @@ const multipleData = [
     />
     <MbscSelect
       :data="groupData"
-      :selectMultiple="true"
+      :showGroupWheel="true"
       label="Group wheel"
       labelStyle="stacked"
       inputStyle="outline"
