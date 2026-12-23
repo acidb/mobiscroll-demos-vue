@@ -55,12 +55,11 @@ const handleVirtualLoading = (args) => {
   const end = formatDate('YYYY-MM-DD', args.viewEnd)
 
   getJson(
-    'https://trial.mobiscroll.com/load-data-scroll/?start=' + start + '&end=' + end,
+    'https://node.mobiscroll.com/trial/load-data-scroll/?start=' + start + '&end=' + end,
     (data) => {
       myEvents.value = data.events
       isToastOpen.value = true
-    },
-    'jsonp'
+    }
   )
 }
 </script>

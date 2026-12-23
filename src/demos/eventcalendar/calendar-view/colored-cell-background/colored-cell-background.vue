@@ -43,13 +43,9 @@ const myColors = ref([
 ])
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/events/?vers=5',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/events/?vers=5', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

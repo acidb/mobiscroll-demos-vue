@@ -145,14 +145,10 @@ function refreshData() {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/multiday-events/',
-    (events) => {
-      myEvents.value = events
-      refreshData()
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/multiday-events/', (events) => {
+    myEvents.value = events
+    refreshData()
+  })
 })
 </script>
 

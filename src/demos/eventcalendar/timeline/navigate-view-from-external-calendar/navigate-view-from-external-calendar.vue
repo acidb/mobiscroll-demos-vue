@@ -32,13 +32,9 @@ function handleDateChange(args) {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/filter-resource-events/ ',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/filter-resource-events/ ', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

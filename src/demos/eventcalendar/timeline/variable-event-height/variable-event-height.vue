@@ -47,13 +47,9 @@ const myResources = ref([
 ])
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/events-variable-height/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/events-variable-height/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

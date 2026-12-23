@@ -94,13 +94,9 @@ function addTask(event) {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/events-check-list-tasks/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/events-check-list-tasks/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

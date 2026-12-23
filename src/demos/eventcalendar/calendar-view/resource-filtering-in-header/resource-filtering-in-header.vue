@@ -61,16 +61,12 @@ function handleChange(ev) {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/filter-resource-events/',
-    (events) => {
-      myEvents.value = events
-      filteredEvents.value = myEvents.value.filter(
-        (e) => selectedResources.value.indexOf(e.resource) !== -1
-      )
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/filter-resource-events/', (events) => {
+    myEvents.value = events
+    filteredEvents.value = myEvents.value.filter(
+      (e) => selectedResources.value.indexOf(e.resource) !== -1
+    )
+  })
 })
 </script>
 

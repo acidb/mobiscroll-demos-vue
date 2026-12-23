@@ -61,13 +61,9 @@ function handleToastClose() {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/custom-events/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/custom-events/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

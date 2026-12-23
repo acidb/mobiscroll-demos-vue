@@ -45,13 +45,9 @@ const myResources = ref([
 ])
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/timeline-events/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/timeline-events/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

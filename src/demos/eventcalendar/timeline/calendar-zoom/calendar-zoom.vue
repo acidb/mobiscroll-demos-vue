@@ -124,13 +124,9 @@ const myView = {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/timeline-zoom-events/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/timeline-zoom-events/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

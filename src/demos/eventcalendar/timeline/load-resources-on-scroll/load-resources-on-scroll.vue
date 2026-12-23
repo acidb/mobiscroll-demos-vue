@@ -60,7 +60,7 @@ const handleVirtualLoading = (args) => {
   }
 
   getJson(
-    'https://trial.mobiscroll.com/load-data-scroll/?start=' +
+    'https://node.mobiscroll.com/trial/load-data-scroll/?start=' +
       start +
       '&end=' +
       end +
@@ -75,8 +75,7 @@ const handleVirtualLoading = (args) => {
         myResources.value = [...myResources.value, ...data.resources]
       }
       myEvents.value = data.events
-    },
-    'jsonp'
+    }
   )
 }
 </script>

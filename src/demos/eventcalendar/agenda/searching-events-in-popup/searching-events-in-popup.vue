@@ -37,14 +37,10 @@ function handleInputChange(ev) {
   clearTimeout(timer.value)
   timer.value = setTimeout(() => {
     if (searchText.length > 0) {
-      getJson(
-        'https://trial.mobiscroll.com/searchevents/?text=' + searchText,
-        (data) => {
-          listEvents.value = data
-          isPopupOpen.value = true
-        },
-        'jsonp'
-      )
+      getJson('https://node.mobiscroll.com/trial/searchevents/?text=' + searchText, (data) => {
+        listEvents.value = data
+        isPopupOpen.value = true
+      })
     } else {
       isPopupOpen.value = false
     }
@@ -63,11 +59,10 @@ function handlePageLoading(args) {
 
   setTimeout(() => {
     getJson(
-      'https://trial.mobiscroll.com/searchevents/?start=' + start + '&end=' + end,
+      'https://node.mobiscroll.com/trial/searchevents/?start=' + start + '&end=' + end,
       (data) => {
         calEvents.value = data
-      },
-      'jsonp'
+      }
     )
   })
 }

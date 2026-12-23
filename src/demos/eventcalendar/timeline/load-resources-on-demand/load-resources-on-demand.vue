@@ -158,22 +158,18 @@ function loadChildResources(args) {
   const resource = args.resourceObj
 
   if (!resource.loaded) {
-    getJson(
-      'https://trial.mobiscroll.com/load-resources/?res=' + args.resource,
-      (data) => {
-        const newEvents = [...myEvents.value, ...data.events]
+    getJson('https://node.mobiscroll.com/trial/load-resources/?res=' + args.resource, (data) => {
+      const newEvents = [...myEvents.value, ...data.events]
 
-        resource.children = data.resources
-        resource.loaded = true
+      resource.children = data.resources
+      resource.loaded = true
 
-        myEvents.value = newEvents
-        myResources.value = [...myResources.value]
+      myEvents.value = newEvents
+      myResources.value = [...myResources.value]
 
-        toastMessage.value = 'Resources loaded'
-        isToastOpen.value = true
-      },
-      'jsonp'
-    )
+      toastMessage.value = 'Resources loaded'
+      isToastOpen.value = true
+    })
   }
 }
 

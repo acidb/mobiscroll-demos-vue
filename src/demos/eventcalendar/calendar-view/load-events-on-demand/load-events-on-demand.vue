@@ -26,13 +26,12 @@ function handlePageLoading(args) {
   const month = args.month.getMonth()
 
   getJson(
-    'https://trial.mobiscroll.com/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
+    'https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
     (data) => {
       myEvents.value = data
       toastMessage.value = 'New events loaded'
       isToastOpen.value = true
-    },
-    'jsonp'
+    }
   )
 }
 

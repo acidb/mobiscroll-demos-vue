@@ -56,13 +56,9 @@ function filter() {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/resource-events-shared/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/resource-events-shared/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

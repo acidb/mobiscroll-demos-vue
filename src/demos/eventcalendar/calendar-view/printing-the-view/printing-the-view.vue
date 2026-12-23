@@ -22,13 +22,9 @@ function printView() {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/work-events/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/work-events/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

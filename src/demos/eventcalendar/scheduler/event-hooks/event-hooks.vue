@@ -147,13 +147,9 @@ function handleSelectedDateChange() {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/resource-events/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/resource-events/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 

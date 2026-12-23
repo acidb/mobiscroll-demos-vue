@@ -127,13 +127,9 @@ function getParticipant(id) {
 }
 
 onMounted(() => {
-  getJson(
-    'https://trial.mobiscroll.com/multi-events/',
-    (events) => {
-      myEvents.value = events
-    },
-    'jsonp'
-  )
+  getJson('https://node.mobiscroll.com/trial/multi-events/', (events) => {
+    myEvents.value = events
+  })
 })
 </script>
 
