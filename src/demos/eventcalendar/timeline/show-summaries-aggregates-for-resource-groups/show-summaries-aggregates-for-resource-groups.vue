@@ -1011,8 +1011,7 @@ function handleEventDeleted(args, inst) {
 </template>
 
 <style>
-.mds-aggregates .mbsc-timeline-column,
-.mds-aggregates .mbsc-timeline-header-column {
+.mds-aggregates .mbsc-timeline-column-xl {
   width: 14.5em;
 }
 
