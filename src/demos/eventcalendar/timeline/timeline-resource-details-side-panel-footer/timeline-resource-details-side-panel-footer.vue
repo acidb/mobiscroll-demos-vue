@@ -57,8 +57,8 @@ function getRevenue(resource) {
   return days * resource.price
 }
 
-function getOccuppancy(events) {
-  let occuppancy = 0
+function getOccupancy(events) {
+  let occupancy = 0
   if (events) {
     const resourceIds = []
     let nr = 0
@@ -68,9 +68,9 @@ function getOccuppancy(events) {
         resourceIds.push(event.resource)
       }
     }
-    occuppancy = (nr * 100) / myResources.value.length
+    occupancy = (nr * 100) / myResources.value.length
   }
-  return occuppancy.toFixed(0)
+  return occupancy.toFixed(0)
 }
 
 function getSortArrow(column, day = undefined) {
@@ -211,7 +211,7 @@ onMounted(() => {
     </template>
 
     <template #resourceFooter>
-      <div class="mds-resource-details-footer mds-resource-details-occuppancy">Occuppancy</div>
+      <div class="mds-resource-details-footer mds-resource-details-occupancy">Occupancy</div>
     </template>
 
     <template #sidebarHeader>
@@ -237,7 +237,7 @@ onMounted(() => {
 
     <template #dayFooter="data">
       <div class="mds-resource-details-footer mds-resource-details-footer-day">
-        {{ getOccuppancy(data.events) }}%
+        {{ getOccupancy(data.events) }}%
       </div>
     </template>
 
@@ -362,7 +362,7 @@ onMounted(() => {
   padding: 0 5px;
 }
 
-.mds-resource-details-occuppancy {
+.mds-resource-details-occupancy {
   font-size: 15px;
   text-align: end;
   text-align: right;
