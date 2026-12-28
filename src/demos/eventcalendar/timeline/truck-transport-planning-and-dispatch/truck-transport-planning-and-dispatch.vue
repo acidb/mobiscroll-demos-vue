@@ -873,6 +873,7 @@ const calendarInvalid = ref([])
 const zoomLevel = ref(3)
 const calView = ref(buildViewConfig(7))
 const refDate = ref(today)
+const selectedDate = ref(now)
 const visibleJobs = ref([])
 const jobListItems = ref([])
 const filters = ref({
@@ -891,10 +892,10 @@ const rangeLabel = ref('')
 const rangeSelectValue = ref('7')
 const rangeInputsDisabled = ref(true)
 const calendarRangeValue = ref(null)
+const isFilterOpen = ref(false)
+const isRangeOpen = ref(false)
 const isToastOpen = ref(false)
 const toastMessage = ref('')
-const filterPopup = ref(null)
-const rangePopup = ref(null)
 const rangeStartInput = ref(null)
 const rangeEndInput = ref(null)
 const filterAnchor = ref(null)
@@ -1168,8 +1169,8 @@ function applyDaysRange(days, startDate) {
   refDate.value = target
   calView.value = buildViewConfig(days)
   filteredResources.value = computeFilteredResources()
-  const navigateTo = today >= target && today < currentViewEnd.value ? nowRef.value : target
-  setTimeout(() => calendarInst.value?.instance?.navigate(navigateTo), 100)
+  const now = new Date()
+  selectedDate.value = now >= target && now < currentViewEnd.value ? now : target
 }
 
 function applyPendingRange() {
@@ -1181,7 +1182,7 @@ function applyPendingRange() {
   const end = new Date(start.getTime() + (days - 1) * 24 * 60 * 60 * 1000)
   rangeLabel.value = formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end)
   refreshJobList()
-  rangePopup.value?.instance?.close()
+  isRangeOpen.value = false
 }
 
 function resetEventCreationFlags() {
@@ -1244,16 +1245,19 @@ function invalidateResources(event) {
   return validIds.length > 0 ? validIds[0] : null
 }
 
+function scheduleJob(job) {
+  const scheduledEvent = { ...job, status: 'scheduled', color: statusColors['scheduled'] }
+  scheduledJobIds.value = [...scheduledJobIds.value, job.id]
+  myEventsData.value = [...myEventsData.value, scheduledEvent]
+  visibleJobs.value = visibleJobs.value.filter((j) => j.id !== job.id)
+  jobListItems.value = jobListItems.value.filter(
+    (item) => item.type !== 'job' || item.job.id !== job.id
+  )
+}
+
 function onEventCreated(args) {
   if (args.action === 'externalDrop') {
-    scheduledJobIds.value = [...scheduledJobIds.value, args.event.id]
-    const scheduledEvent = { ...args.event, status: 'scheduled', color: statusColors['scheduled'] }
-    calendarInst.value?.instance?.updateEvent(scheduledEvent)
-    myEventsData.value = [...myEventsData.value, scheduledEvent]
-    visibleJobs.value = visibleJobs.value.filter((j) => j.id !== args.event.id)
-    jobListItems.value = jobListItems.value.filter(
-      (item) => item.type !== 'job' || item.job.id !== args.event.id
-    )
+    scheduleJob(args.event)
   }
   showToast(args.event.from + ' → ' + args.event.to + ' added')
 }
@@ -1264,14 +1268,7 @@ function onEventCreateFailed(args) {
   if (slot) {
     draggedEvent.start = slot.start
     draggedEvent.end = slot.end
-    calendarInst.value?.instance?.addEvent(draggedEvent)
-    if (args.action === 'externalDrop') {
-      scheduledJobIds.value = [...scheduledJobIds.value, draggedEvent.id]
-      visibleJobs.value = visibleJobs.value.filter((j) => j.id !== draggedEvent.id)
-      jobListItems.value = jobListItems.value.filter(
-        (item) => item.type !== 'job' || item.job.id !== draggedEvent.id
-      )
-    }
+    scheduleJob(draggedEvent)
     setTimeout(() =>
       calendarInst.value?.instance?.navigateToEvent({
         start: draggedEvent.start,
@@ -1290,7 +1287,9 @@ function onEventUpdateFailed(args) {
   if (slot) {
     draggedEvent.start = slot.start
     draggedEvent.end = slot.end
-    calendarInst.value?.instance?.updateEvent(draggedEvent)
+    myEventsData.value = myEventsData.value.map((ev) =>
+      ev.id === draggedEvent.id ? draggedEvent : ev
+    )
     setTimeout(() =>
       calendarInst.value?.instance?.navigateToEvent({
         start: draggedEvent.start,
@@ -1376,6 +1375,10 @@ function onPageLoaded(args) {
   currentViewEnd.value = args.lastDay
 }
 
+function onSelectedDateChange(args) {
+  selectedDate.value = args.date
+}
+
 function getMaintenanceColor(resource) {
   const status = getResourceMaintenanceStatus(
     resource,
@@ -1437,7 +1440,7 @@ const filterPopupButtons = computed(() => [
       filters.value = { ...tempFilters.value }
       filteredResources.value = computeFilteredResources(tempFilters.value)
       refreshJobList(tempFilters.value)
-      filterPopup.value?.instance?.close()
+      isFilterOpen.value = false
       showToast('Filters applied')
     }
   }
@@ -1446,7 +1449,7 @@ const filterPopupButtons = computed(() => [
 function openFilterPopup(e) {
   tempFilters.value = { ...filters.value }
   filterAnchor.value = e.target
-  filterPopup.value?.instance?.open()
+  isFilterOpen.value = true
 }
 
 function handleZoom(zoom) {
@@ -1463,7 +1466,6 @@ function goLive() {
   const days = currentRangeDays.value
   const end = new Date(start.getTime() + (days - 1) * 24 * 60 * 60 * 1000)
   rangeLabel.value = formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end)
-  setTimeout(() => calendarInst.value?.instance?.navigate(now))
   refreshJobList()
 }
 
@@ -1546,7 +1548,7 @@ onUnmounted(() => {
   <MbscPage cssClass="mds-dispatch-page">
     <div class="mds-dispatch-outer mbsc-flex-col">
       <div class="mds-dispatch-custom-header mbsc-flex">
-        <MbscButton variant="flat" @click="rangePopup?.instance?.open()">
+        <MbscButton variant="flat" @click="isRangeOpen = true">
           <span class="mds-dispatch-range-label">{{ rangeLabel }}</span>
         </MbscButton>
         <div class="mds-dispatch-header-right mbsc-flex">
@@ -1654,6 +1656,7 @@ onUnmounted(() => {
               :showControls="false"
               cssClass="mds-dispatch-calendar"
               :refDate="refDate"
+              :selectedDate="selectedDate"
               :zoomLevel="zoomLevel"
               :view="calView"
               :data="calendarData"
@@ -1666,6 +1669,7 @@ onUnmounted(() => {
               @event-drag-end="onEventDragEnd"
               @event-click="onEventClick"
               @page-loaded="onPageLoaded"
+              @selected-date-change="onSelectedDateChange"
             >
               <template #resourceHeader>
                 <div class="mbsc-flex mbsc-align-items-center mbsc-font mds-dispatch-search">
@@ -1746,7 +1750,8 @@ onUnmounted(() => {
     </div>
 
     <MbscPopup
-      ref="filterPopup"
+      :isOpen="isFilterOpen"
+      @close="isFilterOpen = false"
       :buttons="filterPopupButtons"
       :contentPadding="false"
       display="anchored"
@@ -1775,7 +1780,11 @@ onUnmounted(() => {
       </div>
     </MbscPopup>
 
-    <MbscPopup ref="rangePopup" :responsive="rangePopupResponsive">
+    <MbscPopup
+      :isOpen="isRangeOpen"
+      @close="isRangeOpen = false"
+      :responsive="rangePopupResponsive"
+    >
       <div class="mds-dispatch-range-popup">
         <div class="mbsc-grid mbsc-no-padding">
           <div class="mbsc-row">
@@ -1808,7 +1817,7 @@ onUnmounted(() => {
               </div>
               <div class="mds-dispatch-range-desktop-btns mbsc-button-group-justified">
                 <MbscButton @click="applyPendingRange()">Apply</MbscButton>
-                <MbscButton @click="rangePopup?.instance?.close()">Cancel</MbscButton>
+                <MbscButton @click="isRangeOpen = false">Cancel</MbscButton>
               </div>
             </div>
             <div class="mbsc-col-sm-8 mbsc-pull-sm-4">

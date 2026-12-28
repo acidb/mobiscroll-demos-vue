@@ -65,7 +65,7 @@ const myRange = ref([])
 const startDate = ref(null)
 const endDate = ref(null)
 const buttonText = ref('')
-const pickerElm = ref(null)
+const isPickerOpen = ref(false)
 const myAnchor = ref(null)
 
 // Returns the number of days between two dates
@@ -111,11 +111,12 @@ function handleChange(args) {
 }
 
 function handleOpen(ev) {
-  pickerElm.value.instance.open()
   myAnchor.value = ev.target
+  isPickerOpen.value = true
 }
 
 function handleClose() {
+  isPickerOpen.value = false
   if (startDate.value && endDate.value) {
     // Navigate the calendar
     mySelectedDate.value = startDate.value
@@ -153,7 +154,6 @@ onMounted(() => {
     <template #header>
       <div>
         <MbscDatepicker
-          ref="pickerElm"
           select="range"
           display="anchored"
           :anchor="myAnchor"
@@ -162,6 +162,7 @@ onMounted(() => {
           :buttons="[]"
           :inputProps="{ type: 'hidden' }"
           :value="myRange"
+          :isOpen="isPickerOpen"
           @close="handleClose"
           @change="handleChange"
         />

@@ -27,6 +27,7 @@ const myInvalid = [
   },
   new Date(now.getFullYear(), now.getMonth(), 25)
 ]
+const bookingControls = ['calendar']
 const calendarRef = ref(null)
 const outboundInput = ref(null)
 const returnInput = ref(null)
@@ -44,12 +45,12 @@ const flightButtons = ref([
   'set'
 ])
 
-function changeTripType() {
-  const startDate = calendarRef.value.instance.getTempVal()[0]
+function changeTripType(args) {
+  const startDate = args.value[0]
   flightButtons.value = [
     'cancel',
     {
-      disabled: startDate != undefined,
+      disabled: !startDate,
       handler: () => {
         booking.value = [startDate, null]
         calendarRef.value.instance.close()
@@ -196,7 +197,7 @@ function changeTripType() {
           <MbscDatepicker
             ref="calendarRef"
             v-model="booking"
-            :controls="['calendar']"
+            :controls="bookingControls"
             select="range"
             :buttons="flightButtons"
             :min="min"
