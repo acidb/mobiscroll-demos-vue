@@ -21,7 +21,8 @@ const isToastOpen = ref(false)
 function addEvent(date) {
   const newEvent = {
     title: 'Event',
-    start: date
+    start: date,
+    allDay: true
   }
 
   myEvents.value = [...myEvents.value, newEvent]

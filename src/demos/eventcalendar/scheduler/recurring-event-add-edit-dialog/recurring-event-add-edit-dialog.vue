@@ -776,6 +776,14 @@ function handleSelectedDateChange(args) {
   calendarSelectedDate.value = args.date
 }
 
+function handlePopupClose() {
+  if (!isEdit.value) {
+    // Refresh the list, if add popup was canceled, to remove the temporary event
+    myEvents.value = [...myEvents.value]
+  }
+  isPopupOpen.value = false
+}
+
 onMounted(() => {
   populateMonthDays(1, 'monthly')
   populateMonthDays(1, 'yearly')
@@ -802,6 +810,7 @@ onMounted(() => {
   <MbscPopup
     cssClass="md-recurring-event-editor-popup"
     display="bottom"
+    :closeOnOverlayClick="false"
     :contentPadding="false"
     :fullScreen="true"
     :scrollLock="false"
@@ -811,7 +820,7 @@ onMounted(() => {
     :buttons="popupButtons"
     :isOpen="isPopupOpen"
     :responsive="responsivePopup"
-    @close="isPopupOpen = false"
+    @close="handlePopupClose"
   >
     <div class="mbsc-form-group">
       <MbscInput label="Title" v-model="popupEventTitle" />

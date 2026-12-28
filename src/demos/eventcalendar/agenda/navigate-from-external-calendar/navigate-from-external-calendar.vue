@@ -16,6 +16,12 @@ const myEvents = ref([])
 const mySelectedDate = ref(new Date())
 const dayView = { agenda: { type: 'day' } }
 
+function handleDateChange(args) {
+  if (args.value) {
+    mySelectedDate.value = args.value
+  }
+}
+
 onMounted(() => {
   getJson('https://node.mobiscroll.com/trial/events/?vers=5', (events) => {
     myEvents.value = events
@@ -26,11 +32,7 @@ onMounted(() => {
 <template>
   <div class="mds-external-nav-agenda mbsc-flex">
     <div class="mds-external-nav-dp">
-      <MbscDatepicker
-        display="inline"
-        :value="mySelectedDate"
-        @change="mySelectedDate = $event.value"
-      />
+      <MbscDatepicker display="inline" :value="mySelectedDate" @change="handleDateChange" />
     </div>
     <div class="mds-external-nav-ec mbsc-flex-1-1">
       <MbscEventcalendar

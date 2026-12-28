@@ -20,7 +20,9 @@ function handleSelectedDateChange(args) {
 }
 
 function handleDateChange(args) {
-  mySelectedDate.value = args.value
+  if (args.value) {
+    mySelectedDate.value = args.value
+  }
 }
 
 onMounted(() => {

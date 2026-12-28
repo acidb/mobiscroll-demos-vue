@@ -28,11 +28,13 @@ function handleSelectedDateChange(args) {
 }
 
 function handleDateChange(args) {
-  mySelectedDate.value = args.value
+  if (args.value) {
+    mySelectedDate.value = args.value
+  }
 }
 
 onMounted(() => {
-  getJson('https://node.mobiscroll.com/trial/filter-resource-events/ ', (events) => {
+  getJson('https://node.mobiscroll.com/trial/filter-resource-events/', (events) => {
     myEvents.value = events
   })
 })

@@ -47,7 +47,9 @@ function handleClose() {
       :isOpen="popupOpen"
       :anchor="popupAnchor"
       :buttons="popupButtons"
+      :closeOnOverlayClick="false"
       :contentPadding="false"
+      :fullScreen="true"
       :responsive="popupResponsive"
       @close="handleClose"
     >

@@ -75,7 +75,7 @@ const datetimePickerControls = ['calendar', 'time']
 const popupEventTitle = ref('')
 const popupEventDescription = ref('')
 const popupEventDates = ref([new Date(), new Date()])
-const popupEventStatus = ref('free')
+const popupEventStatus = ref('busy')
 
 const toastMessage = ref('Event added')
 const isToastOpen = ref(false)
@@ -85,6 +85,10 @@ const endInput = ref(null)
 
 function openPopup() {
   popupEventTitle.value = 'New Event'
+  popupEventDescription.value = ''
+  popupEventAllDay.value = false
+  popupEventStatus.value = 'busy'
+  popupEventDates.value = [new Date(), new Date()]
   isPopupOpen.value = true
 }
 </script>
@@ -99,6 +103,7 @@ function openPopup() {
 
     <MbscPopup
       :width="400"
+      :closeOnOverlayClick="false"
       :contentPadding="false"
       headerText="Add new event"
       display="center"
@@ -153,9 +158,9 @@ function openPopup() {
           <MbscSegmented value="busy">Show as busy</MbscSegmented>
           <MbscSegmented value="free">Show as free</MbscSegmented>
         </MbscSegmentedGroup>
-        <MbscToast :message="toastMessage" :isOpen="isToastOpen" @close="isToastOpen = false" />
       </div>
     </MbscPopup>
     <MbscEventcalendar :selectedDate="mySelectedDate" :data="myEvents"> </MbscEventcalendar>
+    <MbscToast :message="toastMessage" :isOpen="isToastOpen" @close="isToastOpen = false" />
   </MbscPage>
 </template>

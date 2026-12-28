@@ -69,8 +69,7 @@ const responsivePopup = {
     display: 'center',
     width: 400,
     fullScreen: false,
-    touchUi: false,
-    showOverlay: false
+    touchUi: false
   }
 }
 
@@ -189,11 +188,15 @@ function handleEventDeleted(args) {
 }
 
 function handleDelete() {
-  deleteEvent(tempMeal)
+  deleteEvent(tempMeal.value)
   isPopupOpen.value = false
 }
 
 function handlePopupClose() {
+  if (!isEdit.value) {
+    // Refresh the list, if add popup was canceled, to remove the temporary event
+    myMeals.value = [...myMeals.value]
+  }
   isPopupOpen.value = false
 }
 
@@ -245,6 +248,7 @@ onMounted(() => {
     cssClass="md-meal-planner-popup"
     display="bottom"
     :fullScreen="true"
+    :closeOnOverlayClick="false"
     :contentPadding="false"
     :buttons="popupButtons"
     :isOpen="isPopupOpen"

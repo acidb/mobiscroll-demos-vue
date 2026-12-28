@@ -352,6 +352,7 @@ const handleProgressArrowMouseDown = (e) => {
 
     <MbscPopup
       display="bottom"
+      :closeOnOverlayClick="false"
       :contentPadding="false"
       :fullScreen="true"
       :isOpen="isPopupOpen"
