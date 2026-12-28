@@ -222,7 +222,8 @@ function handleToastClose() {
   isToastOpen.value = false
 }
 
-function handleConfirmClose() {
+function handleConfirmClose(result) {
+  confirmCallback.value(result)
   isConfirmOpen.value = false
 }
 
@@ -406,7 +407,6 @@ onMounted(() => {
     :message="confirmMessage"
     :okText="confirmOkText"
     :isOpen="isConfirmOpen"
-    :callback="confirmCallback"
     @close="handleConfirmClose"
   />
 </template>

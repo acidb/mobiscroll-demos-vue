@@ -54,7 +54,7 @@ function addDateObjEvent() {
   const newEvent = {
     start: new Date(2020, 4, 19, 10, 45),
     end: new Date(2020, 4, 19, 11, 45),
-    text: 'New Event'
+    title: 'New Event'
   }
   dateObjEvents.value = [...dateObjEvents.value, newEvent]
   selectedDateObj.value = new Date(2020, 4, 19)
@@ -64,7 +64,7 @@ function addDateISOEvent() {
   const newEvent = {
     start: '2020-05-20T12:30:00',
     end: '2020-05-20T13:00:00',
-    text: 'New Event'
+    title: 'New Event'
   }
   dateISOEvents.value = [...dateISOEvents.value, newEvent]
   selectedDateISO.value = '2020-05-20'
@@ -74,7 +74,7 @@ function addDateMomentEvent() {
   const newEvent = {
     start: moment([2020, 4, 21, 11]),
     end: moment([2020, 4, 21, 14]),
-    text: 'New Event'
+    title: 'New Event'
   }
   dateMomentEvents.value = [...dateMomentEvents.value, newEvent]
   selectedDateMoment.value = moment([2020, 4, 21])

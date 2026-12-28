@@ -15,10 +15,15 @@ setOptions({
   // theme
 })
 
-const viewType = ref('q4')
+const calendarRef = ref(null)
+const viewType = ref(getQuarter(new Date()))
 const calType = ref('month')
 const selectedDate = ref(new Date())
 const activeDate = ref(new Date())
+
+function getQuarter(date) {
+  return 'q' + (Math.floor(date.getMonth() / 3) + 1)
+}
 
 function changeView() {
   const year = activeDate.value.getFullYear()
@@ -42,36 +47,22 @@ function changeView() {
       break
     case 'year':
       calType.value = 'year'
-      date = new Date(year, selectedDate.value.getMonth(), 1)
+      date = new Date(year, activeDate.value.getMonth(), 1)
       break
   }
-  selectedDate.value = date
   activeDate.value = date
+  calendarRef.value.instance.navigate(date)
 }
 
 function handlePageChange(args) {
-  let type
-  if (calType.value === 'year') {
-    type = 'year'
-  } else {
-    const month = args.firstDay.getMonth()
-    if (month < 3) {
-      type = 'q1'
-    } else if (month < 6) {
-      type = 'q2'
-    } else if (month < 9) {
-      type = 'q3'
-    } else {
-      type = 'q4'
-    }
-  }
-  viewType.value = type
+  viewType.value = calType.value === 'year' ? 'year' : getQuarter(args.firstDay)
   activeDate.value = args.firstDay
 }
 </script>
 
 <template>
   <MbscDatepicker
+    ref="calendarRef"
     v-model="selectedDate"
     display="inline"
     :controls="['calendar']"
