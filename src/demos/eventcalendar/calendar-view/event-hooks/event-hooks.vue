@@ -177,7 +177,7 @@ onMounted(() => {
     @label-click="handleLabelClick"
     @page-change="handlePageChange"
     @page-loaded="handlePageLoaded"
-    @page-oading="handlePageLoading"
+    @page-loading="handlePageLoading"
     @selected-date-change="handleSelectedDateChange"
   />
 </template>
