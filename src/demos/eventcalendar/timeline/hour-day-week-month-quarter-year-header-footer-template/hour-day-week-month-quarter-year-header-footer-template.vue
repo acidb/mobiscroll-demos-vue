@@ -667,7 +667,7 @@ function getEventOccurrence(args) {
           </div>
         </template>
         <template #hourFooter="day">
-          <div class="md-date-footer">{{ getOccupancy(day.events) }}</div>
+          <div class="md-date-footer">{{ getOccupancy(day.events) }}%</div>
         </template>
       </MbscEventcalendar>
     </div>
@@ -685,7 +685,7 @@ function getEventOccurrence(args) {
           </div>
         </template>
         <template #dayFooter="day">
-          <div class="md-date-footer">{{ getOccupancy(day.events) }}</div>
+          <div class="md-date-footer">{{ getOccupancy(day.events) }}%</div>
         </template>
       </MbscEventcalendar>
     </div>
@@ -698,11 +698,11 @@ function getEventOccurrence(args) {
               'md-date-header md-date-header-week md-date-header-events-' + getEventOccurrence(day)
             "
           >
-            {{ formatDate('MMM DD', day.date) }}
+            {{ formatDate('MMM DD', day.startDate) + ' - ' + formatDate('MMM DD', day.endDate) }}
           </div>
         </template>
         <template #weekFooter="day">
-          <div class="md-date-footer">{{ getOccupancy(day.events) }}</div>
+          <div class="md-date-footer">{{ getOccupancy(day.events) }}%</div>
         </template>
       </MbscEventcalendar>
     </div>
@@ -715,11 +715,11 @@ function getEventOccurrence(args) {
               'md-date-header md-date-header-month md-date-header-events-' + getEventOccurrence(day)
             "
           >
-            {{ formatDate('MMM', day.startDate) + ' - ' + formatDate('MMM', day.endDate) }}
+            {{ formatDate('MMM', day.date) }}
           </div>
         </template>
         <template #monthFooter="day">
-          <div class="md-date-footer">{{ getOccupancy(day.events) }}</div>
+          <div class="md-date-footer">{{ getOccupancy(day.events) }}%</div>
         </template>
       </MbscEventcalendar>
     </div>
@@ -737,7 +737,7 @@ function getEventOccurrence(args) {
           </div>
         </template>
         <template #quarterFooter="day">
-          <div class="md-date-footer">{{ getOccupancy(day.events) }}</div>
+          <div class="md-date-footer">{{ getOccupancy(day.events) }}%</div>
         </template>
       </MbscEventcalendar>
     </div>
@@ -754,7 +754,7 @@ function getEventOccurrence(args) {
           </div>
         </template>
         <template #yearFooter="day">
-          <div class="md-date-footer">{{ getOccupancy(day.events) }}</div>
+          <div class="md-date-footer">{{ getOccupancy(day.events) }}%</div>
         </template>
       </MbscEventcalendar>
     </div>

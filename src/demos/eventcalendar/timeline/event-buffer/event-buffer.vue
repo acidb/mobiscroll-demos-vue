@@ -67,28 +67,23 @@ const myEvents = [
 const myResources = [
   {
     id: 1,
-    name: 'Resource A',
-    color: '#fdf500'
+    name: 'Resource 1',
+    color: '#e20000'
   },
   {
     id: 2,
-    name: 'Resource B',
-    color: '#ff0101'
+    name: 'Resource 2',
+    color: '#76e083'
   },
   {
     id: 3,
-    name: 'Resource C',
-    color: '#01adff'
+    name: 'Resource 3',
+    color: '#4981d6'
   },
   {
     id: 4,
-    name: 'Resource D',
-    color: '#239a21'
-  },
-  {
-    id: 5,
-    name: 'Resource E',
-    color: '#ff4600'
+    name: 'Resource 4',
+    color: '#f7961e'
   }
 ]
 
@@ -99,7 +94,7 @@ const myView = {
 
 <template>
   <MbscEventcalendar
-    :drag="drag"
+    :showEventBuffer="true"
     :view="myView"
     :data="myEvents"
     :resources="myResources"

@@ -17,7 +17,7 @@ const myResources = ref([
   },
   {
     id: 2,
-    name: 'Resource B  - Thicker borders - with "cssClass" property',
+    name: 'Resource B - Thicker borders with "cssClass" property',
     color: '#1dab2f',
     cssClass: 'md-col-tick-border'
   },

@@ -344,6 +344,10 @@ function getDayTemplate(args) {
   }
 }
 
+function handleEventCreated(args) {
+  myEvents.value = [...myEvents.value, args.event]
+}
+
 function handleEventDeleted(args) {
   myEvents.value = myEvents.value.filter((event) => event.id !== args.event.id)
 }
@@ -367,6 +371,7 @@ function handleSelectedDateChange(args) {
     :selectedDate="currentDate"
     @selected-date-change="handleSelectedDateChange"
     @cell-click="handleCellClick"
+    @event-created="handleEventCreated"
     @event-deleted="handleEventDeleted"
   >
     <template #calendarDay="data">

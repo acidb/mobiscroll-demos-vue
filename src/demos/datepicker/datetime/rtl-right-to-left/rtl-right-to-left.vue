@@ -7,4 +7,4 @@ setOptions({
 })
 </script>
 
-<template><MbscDatepicker :controls="['date']" :rtl="true" display="inline" /></template>
+<template><MbscDatepicker :controls="['datetime']" :rtl="true" display="inline" /></template>

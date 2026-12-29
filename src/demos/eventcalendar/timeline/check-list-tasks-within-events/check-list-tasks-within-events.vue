@@ -69,6 +69,10 @@ function handleDefaultEvent() {
   }
 }
 
+function handleEventCreated(args) {
+  myEvents.value = [...myEvents.value, args.event]
+}
+
 function handleEventDeleted(args) {
   myEvents.value = myEvents.value.filter((event) => event.id !== args.event.id)
 }
@@ -115,6 +119,7 @@ onMounted(() => {
     :dragToMove="true"
     :dragToResize="true"
     :extendDefaultEvent="handleDefaultEvent"
+    @event-created="handleEventCreated"
     @event-deleted="handleEventDeleted"
   >
     <template #resource="resource">

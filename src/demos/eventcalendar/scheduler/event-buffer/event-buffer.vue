@@ -70,10 +70,5 @@ const myView = {
 </script>
 
 <template>
-  <MbscEventcalendar
-    :drag="drag"
-    :view="myView"
-    :data="myEvents"
-    :showEventBuffer="true"
-  ></MbscEventcalendar>
+  <MbscEventcalendar :view="myView" :data="myEvents" :showEventBuffer="true"></MbscEventcalendar>
 </template>

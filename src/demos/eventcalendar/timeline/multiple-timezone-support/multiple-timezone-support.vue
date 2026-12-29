@@ -144,7 +144,7 @@ const myView = {
 }
 
 function handleChange(ev) {
-  timezone.value = ev.value
+  myTimezone.value = ev.value
 }
 </script>
 

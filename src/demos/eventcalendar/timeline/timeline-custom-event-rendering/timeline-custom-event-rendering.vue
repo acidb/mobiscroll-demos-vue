@@ -137,7 +137,7 @@ const myView = {
       </div>
     </template>
     <template #bufferBefore="data">
-      <div class="md-buffer md-after-buffer" :style="{ background: data.original.color }">
+      <div class="md-buffer md-before-buffer" :style="{ background: data.original.color }">
         Prep
         <span class="md-buffer-time">{{ data.original.bufferBefore }} min</span>
         <div class="md-buffer-tail" :style="{ background: data.original.color }"></div>

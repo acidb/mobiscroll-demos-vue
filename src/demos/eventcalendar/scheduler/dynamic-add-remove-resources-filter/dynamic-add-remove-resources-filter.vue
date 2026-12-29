@@ -6,7 +6,7 @@ import {
   MbscPage,
   setOptions /* localeImport */
 } from '@mobiscroll/vue'
-import { onMounted, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 
 setOptions({
   // locale,
@@ -45,11 +45,11 @@ const resources = [
 ]
 const myResources = ref(resources)
 
-const participants = {
+const participants = reactive({
   1: true,
   2: true,
   3: true
-}
+})
 
 function filter() {
   myResources.value = resources.filter((r) => participants[r.id])

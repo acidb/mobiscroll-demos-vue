@@ -854,6 +854,7 @@ function getAggregateEvents(dayEvents) {
       aggregateEvents[resource.id + +date] = {
         id: resource.id + +date,
         isSummary: true,
+        editable: false,
         allDay: true,
         start: new Date(date),
         end: new Date(date),

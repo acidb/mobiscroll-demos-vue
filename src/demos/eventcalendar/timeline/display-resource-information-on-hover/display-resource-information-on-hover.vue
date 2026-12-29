@@ -388,7 +388,7 @@ function handlePay() {
       </div>
     </div>
   </MbscPopup>
-  <MbscToast :message="toastMessage" @close="isToastOpen = false" />
+  <MbscToast :message="toastMessage" :isOpen="isToastOpen" @close="isToastOpen = false" />
 </template>
 
 <style>

@@ -25,7 +25,7 @@ const endInput = ref(null)
       placeholder="Please Select..."
     />
     <MbscDatepicker
-      :controls="['calendar, time']"
+      :controls="['datetime']"
       :startInput="startInput"
       :endInput="endInput"
       select="range"

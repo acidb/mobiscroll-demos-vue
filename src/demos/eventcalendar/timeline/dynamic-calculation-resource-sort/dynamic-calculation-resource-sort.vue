@@ -417,7 +417,7 @@ const handleEventCreated = (args) => {
 
 const handleEventDeleted = (args) => {
   calcMetrics()
-  delayedSort(args.event.resource, args.event)
+  delayedSort(args.event)
 }
 
 const handleEventUpdated = (args) => {

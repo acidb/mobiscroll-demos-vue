@@ -35,6 +35,10 @@ const myData = ref([
     color: '#339966'
   }
 ])
+
+const myView = {
+  calendar: { labels: true }
+}
 </script>
 
 <template>

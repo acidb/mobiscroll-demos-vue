@@ -8,10 +8,12 @@ setOptions({
 
 const myResponsive = {
   xsmall: {
-    display: 'bottom'
+    display: 'bottom',
+    touchUi: true
   },
   small: {
-    display: 'anchored'
+    display: 'anchored',
+    touchUi: true
   },
   custom: {
     // Custom breakpoint

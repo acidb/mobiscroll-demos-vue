@@ -127,7 +127,7 @@ function handleInit() {
     :scrollLock="false"
     :showArrow="false"
     :showOverlay="false"
-    :width="200"
+    :width="400"
     @close="handlePopupClose"
   >
     <MbscEventcalendar

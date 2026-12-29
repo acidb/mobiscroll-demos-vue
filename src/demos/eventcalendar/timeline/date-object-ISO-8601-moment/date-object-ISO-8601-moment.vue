@@ -46,7 +46,7 @@ const dateMomentEvents = ref([
 
 const myView = {
   timeline: {
-    type: 'week'
+    type: 'day'
   }
 }
 

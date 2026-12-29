@@ -99,12 +99,17 @@ function addMoment() {
               </MbscButton>
             </div>
             <!-- dragOptions -->
-            <MbscEventcalendar :data="dateObjData" :view="myView" :selectedDate="selectedObj" />
+            <MbscEventcalendar
+              :data="dateObjData"
+              :view="myView"
+              :selectedDate="selectedObj"
+              @selected-date-change="selectedObj = $event.date"
+            />
           </div>
         </div>
         <div class="mbsc-col-sm-12 mbsc-col-md-4">
           <div class="mbsc-form-group">
-            <div class="mbsc-form-group-title">ISO string</div>
+            <div class="mbsc-form-group-title">ISO 8601 date string</div>
             <div class="mbsc-button-group-block">
               <MbscButton @click="addISO">
                 start: 2020-05-20T12:30:00 <br />
@@ -112,12 +117,17 @@ function addMoment() {
               </MbscButton>
             </div>
             <!-- dragOptions -->
-            <MbscEventcalendar :data="isoData" :view="myView" :selectedDate="selectedISO" />
+            <MbscEventcalendar
+              :data="isoData"
+              :view="myView"
+              :selectedDate="selectedISO"
+              @selected-date-change="selectedISO = $event.date"
+            />
           </div>
         </div>
         <div class="mbsc-col-sm-12 mbsc-col-md-4">
           <div class="mbsc-form-group">
-            <div class="mbsc-form-group-title">Moment js</div>
+            <div class="mbsc-form-group-title">Moment.js object</div>
             <div class="mbsc-button-group-block">
               <MbscButton @click="addMoment">
                 start: moment([2020, 4, 21, 11]) <br />
@@ -125,7 +135,12 @@ function addMoment() {
               </MbscButton>
             </div>
             <!-- dragOptions -->
-            <MbscEventcalendar :data="momentData" :view="myView" :selectedDate="selectedMoment" />
+            <MbscEventcalendar
+              :data="momentData"
+              :view="myView"
+              :selectedDate="selectedMoment"
+              @selected-date-change="selectedMoment = $event.date"
+            />
           </div>
         </div>
       </div>

@@ -54,7 +54,7 @@ const myView = {
 }
 
 function onError(resp) {
-  toastMessage.value = resp.error ? resp.error : resp.result.error.message
+  toastMessage.value = resp.message
   isToastOpen.value = true
 }
 
@@ -312,7 +312,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <MbscPage className="md-sync-events-outlook-cont" :class="{ 'md-loading-events': isLoading }">
+  <MbscPage :cssClass="'md-sync-events-outlook-cont' + (isLoading ? ' md-loading-events' : '')">
     <MbscEventcalendar
       :view="myView"
       :data="myEvents"

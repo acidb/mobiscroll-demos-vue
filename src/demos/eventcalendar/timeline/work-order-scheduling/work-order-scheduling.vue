@@ -307,7 +307,6 @@ function setCheckboxes(resource) {
 }
 function getCheckedResources() {
   const checkedResources = []
-  const startResource = tempEvent.value.resource
   for (const resources of myResources.value) {
     if (resources.children) {
       for (const res of resources.children) {
@@ -319,9 +318,7 @@ function getCheckedResources() {
       }
     }
   }
-  return checkedResources.findIndex((e) => e === startResource) === -1
-    ? [...checkedResources, tempEvent.value.resource]
-    : checkedResources
+  return checkedResources
 }
 
 function loadPopupForm(event) {
@@ -340,7 +337,7 @@ function saveEvent() {
   tempEv.cost = +popupEventBill.value || 0
   tempEv.notes = popupEventNotes.value
   tempEv.start = popupEventDates.value[0]
-  tempEv.end = popupEventDates.value[1]
+  tempEv.end = popupEventDates.value[1] || popupEventDates.value[0]
   tempEv.resource = getCheckedResources()
   if (isEdit.value) {
     // Update the event in the list
@@ -378,7 +375,7 @@ function handleEventClick(args) {
   // Fill popup form with event data
   loadPopupForm(args.event)
   // Set popup options
-  popupHeaderText.value = 'Edit event'
+  popupHeaderText.value = 'Edit work order'
   popupButtons.value = [
     'cancel',
     {
@@ -451,7 +448,7 @@ function myDefaultEvent() {
 
 <template>
   <MbscEventcalendar
-    class="md-work-order-scheduling"
+    cssClass="md-work-order-scheduling"
     clickToCreate="double"
     ref="calInst"
     :view="myView"
@@ -539,7 +536,7 @@ function myDefaultEvent() {
           variant="outline"
           @click="handleDelete"
         >
-          Delete event
+          Delete work order
         </MbscButton>
       </div>
     </div>

@@ -1361,8 +1361,7 @@ const filterResources = (currentFilters, currentQuery) => {
       children: site.children.filter(
         (resource) =>
           currentFilters[resource.status] &&
-          (!currentQuery.value ||
-            resource.name.toLowerCase().includes(currentQuery.value.toLowerCase()))
+          (!currentQuery || resource.name.toLowerCase().includes(currentQuery.toLowerCase()))
       )
     }))
     .filter((site) => site.children.length > 0 && currentFilters[site.id])
@@ -1382,16 +1381,18 @@ const openFilters = () => {
 const applyFilters = () => {
   filters.value = { ...tempFilters.value }
   isPopupOpen.value = false
-  filterResources(tempFilters.value, searchQuery)
+  filterResources(tempFilters.value, searchQuery.value)
   openToast('Filters applied')
 }
 
 const resetFilters = () => {
   searchQuery.value = ''
-  Object.keys(filters).forEach((key) => {
-    filters[key].value = true
-  })
-  filterResources()
+  const updatedFilters = myFilters.reduce((map, f) => {
+    map[f.id] = true
+    return map
+  }, {})
+  filters.value = updatedFilters
+  filterResources(updatedFilters, '')
   openToast('Filters cleared')
 }
 
@@ -1399,7 +1400,7 @@ const handleSearch = (ev) => {
   const query = ev.target.value
   searchQuery.value = query
   clearTimeout(searchTimeout.value)
-  searchTimeout.value = setTimeout(() => filterResources(filters, query), 300)
+  searchTimeout.value = setTimeout(() => filterResources(filters.value, query), 300)
 }
 
 const handleCheckboxChange = (ev) => {

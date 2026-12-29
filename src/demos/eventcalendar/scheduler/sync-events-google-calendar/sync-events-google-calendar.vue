@@ -257,7 +257,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <MbscPage className="md-sync-events-google-cont" :class="{ 'md-loading-events': isLoading }">
+  <MbscPage :cssClass="'md-sync-events-google-cont' + (isLoading ? ' md-loading-events' : '')">
     <div :class="{ 'md-sync-events-google-menu': true, 'mbsc-hidden': isHidden }">
       <template v-if="!isLoggedIn">
         <div class="mbsc-form-group-inset mbsc-align-center" :aria-hidden="isLoggedIn">

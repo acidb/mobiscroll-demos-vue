@@ -796,7 +796,7 @@ const allExternalEvents = [
 ]
 
 const now = new Date()
-const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+let today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
 
 allResources.forEach((group) => {
   group.children.forEach((resource) => {
@@ -864,8 +864,7 @@ const currentViewStart = ref(today)
 const currentViewEnd = ref(new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000))
 const currentRangeStart = ref(today)
 const currentRangeDays = ref(7)
-const pendingRangeStart = ref(today)
-const pendingRangeDays = ref(7)
+const currentRangePreset = ref('7')
 
 const filteredResources = ref([])
 const maintenanceInvalids = ref([])
@@ -1173,15 +1172,39 @@ function applyDaysRange(days, startDate) {
   selectedDate.value = now >= target && now < currentViewEnd.value ? now : target
 }
 
+function getRangeEnd(start, days) {
+  return new Date(start.getFullYear(), start.getMonth(), start.getDate() + days - 1)
+}
+
+function openRangePopup() {
+  // Go back to the applied range, a cancelled one is forgotten
+  calendarRangeValue.value = [
+    currentRangeStart.value,
+    getRangeEnd(currentRangeStart.value, currentRangeDays.value)
+  ]
+  rangeSelectValue.value = currentRangePreset.value
+  rangeInputsDisabled.value = currentRangePreset.value !== 'custom'
+  isRangeOpen.value = true
+}
+
 function applyPendingRange() {
-  currentRangeStart.value = pendingRangeStart.value
-  currentRangeDays.value = pendingRangeDays.value
-  applyDaysRange(currentRangeDays.value, currentRangeStart.value)
-  const start = currentRangeStart.value
-  const days = currentRangeDays.value
-  const end = new Date(start.getTime() + (days - 1) * 24 * 60 * 60 * 1000)
-  rangeLabel.value = formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end)
-  refreshJobList()
+  const dates = calendarRangeValue.value || []
+  const start = dates[0] || dates[1]
+  const end = dates[1] || dates[0]
+
+  // The board always shows a range, an empty one changes nothing
+  if (start) {
+    const rangeEnd = new Date(end.getFullYear(), end.getMonth(), end.getDate())
+
+    currentRangeStart.value = new Date(start.getFullYear(), start.getMonth(), start.getDate())
+    currentRangeDays.value =
+      Math.round((rangeEnd.getTime() - currentRangeStart.value.getTime()) / (24 * 60 * 60 * 1000)) +
+      1
+    currentRangePreset.value = rangeSelectValue.value
+    applyDaysRange(currentRangeDays.value, currentRangeStart.value)
+    rangeLabel.value = formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end)
+    refreshJobList()
+  }
   isRangeOpen.value = false
 }
 
@@ -1421,7 +1444,7 @@ const rangePopupResponsive = {
     ]
   },
   custom: {
-    breakpoint: 575,
+    breakpoint: 576,
     buttons: [],
     display: 'anchored',
     touchUi: false,
@@ -1460,11 +1483,12 @@ function handleZoom(zoom) {
 function goLive() {
   const now = new Date()
   nowRef.value = now
-  currentRangeStart.value = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  currentRangeStart.value = today
   applyDaysRange(currentRangeDays.value, currentRangeStart.value)
   const start = currentRangeStart.value
   const days = currentRangeDays.value
-  const end = new Date(start.getTime() + (days - 1) * 24 * 60 * 60 * 1000)
+  const end = getRangeEnd(start, days)
   rangeLabel.value = formatDate('MMM D', start) + ' – ' + formatDate('MMM D, YYYY', end)
   refreshJobList()
 }
@@ -1498,26 +1522,14 @@ function onRangeSelectChange(args) {
     rangeInputsDisabled.value = false
   } else {
     rangeInputsDisabled.value = true
-    pendingRangeDays.value = +val
-    pendingRangeStart.value = today
-    const end = new Date(today.getTime() + (+val - 1) * 24 * 60 * 60 * 1000)
+    const end = getRangeEnd(today, +val)
     calendarRangeValue.value = [today, end]
   }
 }
 
-function onCalendarRangeChange(args) {
-  const dates = args.value
-  if (dates) {
-    rangeInputsDisabled.value = false
-    rangeSelectValue.value = 'custom'
-    if (dates[0] && dates[1]) {
-      const start = new Date(dates[0])
-      const end = new Date(dates[1])
-      pendingRangeStart.value = start
-      pendingRangeDays.value =
-        Math.round((end.getTime() - start.getTime()) / (24 * 60 * 60 * 1000)) + 1
-    }
-  }
+function onCalendarRangeChange() {
+  rangeInputsDisabled.value = false
+  rangeSelectValue.value = 'custom'
 }
 
 let refreshInterval
@@ -1528,7 +1540,7 @@ onMounted(() => {
   maintenanceInvalids.value = mInvalids
   calendarInvalid.value = mInvalids
   filteredResources.value = computeFilteredResources(filters.value, '')
-  const end = new Date(today.getTime() + 6 * 24 * 60 * 60 * 1000)
+  const end = getRangeEnd(today, 7)
   calendarRangeValue.value = [today, end]
   rangeLabel.value = formatDate('MMM D', today) + ' – ' + formatDate('MMM D, YYYY', end)
   refreshJobList(null, [])
@@ -1548,7 +1560,7 @@ onUnmounted(() => {
   <MbscPage cssClass="mds-dispatch-page">
     <div class="mds-dispatch-outer mbsc-flex-col">
       <div class="mds-dispatch-custom-header mbsc-flex">
-        <MbscButton variant="flat" @click="isRangeOpen = true">
+        <MbscButton variant="flat" @click="openRangePopup()">
           <span class="mds-dispatch-range-label">{{ rangeLabel }}</span>
         </MbscButton>
         <div class="mds-dispatch-header-right mbsc-flex">
