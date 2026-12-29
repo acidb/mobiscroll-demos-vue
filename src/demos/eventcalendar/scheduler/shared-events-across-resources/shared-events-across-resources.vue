@@ -147,6 +147,10 @@ function handleEventCreated(args) {
   showPopup(args)
 }
 
+function handleEventDeleted(args) {
+  myEvents.value = myEvents.value.filter((event) => event.id !== args.event.id)
+}
+
 function handleEventDoubleClick(args) {
   isNewEvent.value = false
   showPopup(args)
@@ -176,6 +180,7 @@ function handlePopupClose() {
     :extendDefaultEvent="myDefaultEvent"
     @event-double-click="handleEventDoubleClick"
     @event-created="handleEventCreated"
+    @event-deleted="handleEventDeleted"
   />
   <MbscPopup
     display="anchored"

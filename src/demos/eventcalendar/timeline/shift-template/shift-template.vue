@@ -179,6 +179,10 @@ const myView = {
   }
 }
 
+function handleEventDeleted(args) {
+  shifts.value = shifts.value.filter((shift) => shift.id !== args.event.id)
+}
+
 function handleEventUpdate(args) {
   const event = args.event
   const index = shifts.value.findIndex((x) => x.id === event.id)
@@ -217,6 +221,7 @@ function myDefaultEvent(ev) {
     :dragToMove="true"
     :dragToResize="false"
     :extendDefaultEvent="myDefaultEvent"
+    @event-deleted="handleEventDeleted"
     @event-update="handleEventUpdate"
   >
     <template #slot="args">

@@ -1,6 +1,7 @@
 <script setup>
-import { MbscEventcalendar, setOptions /* localeImport */ } from '@mobiscroll/vue'
+import { dayjsTimezone, MbscEventcalendar, setOptions /* localeImport */ } from '@mobiscroll/vue'
 import dayjs from 'dayjs'
+import timezone from 'dayjs/plugin/timezone'
 import utc from 'dayjs/plugin/utc'
 import { computed } from 'vue'
 import { dyndatetime } from '../../../../dyndatetime'
@@ -11,6 +12,8 @@ setOptions({
 })
 
 dayjs.extend(utc)
+dayjs.extend(timezone)
+dayjsTimezone.dayjs = dayjs
 
 const myEvents = [
   {
@@ -874,6 +877,7 @@ const endTime = computed(() => {
     :view="myView"
     :resources="myResources"
     :showControls="false"
+    :timezonePlugin="dayjsTimezone"
   >
     <template #resourceHeader>
       <div class="mds-36-hour-resource-header">

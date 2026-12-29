@@ -69,6 +69,10 @@ function handleDefaultEvent() {
   }
 }
 
+function handleEventDeleted(args) {
+  myEvents.value = myEvents.value.filter((event) => event.id !== args.event.id)
+}
+
 function handleClosePrompt(value) {
   if (value) {
     tempEvent.value.tasks.push(value)
@@ -111,6 +115,7 @@ onMounted(() => {
     :dragToMove="true"
     :dragToResize="true"
     :extendDefaultEvent="handleDefaultEvent"
+    @event-deleted="handleEventDeleted"
   >
     <template #resource="resource">
       <div class="mds-tasks-resource-name">{{ resource.name }}</div>

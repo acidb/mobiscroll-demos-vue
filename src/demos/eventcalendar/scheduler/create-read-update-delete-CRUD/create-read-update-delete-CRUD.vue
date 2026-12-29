@@ -39,6 +39,7 @@ const eventStatus = ref(false)
 const selectedColor = ref('')
 const statusValue = ref('busy')
 const editedEvent = ref(null)
+const deletedEvent = ref(null)
 const isAddEditPopupOpen = ref(false)
 const addEditPopupAnchor = ref(null)
 const isColorPickerOpen = ref(false)
@@ -49,7 +50,7 @@ const isSuccess = ref(false)
 const isSnackbarOpen = ref(false)
 const snackbarButton = {
   action: () => {
-    myEvents.value = [...myEvents.value, editedEvent.value]
+    myEvents.value = [...myEvents.value, deletedEvent.value]
   },
   text: 'Undo'
 }
@@ -243,25 +244,29 @@ function handleEventCreated(args) {
   })
 }
 
-function handleEventDeleted() {
+function deleteEvent(event) {
+  myEvents.value = myEvents.value.filter((e) => e.id !== event.id)
+  deletedEvent.value = event
   isSnackbarOpen.value = true
+}
+
+function handleEventDeleted(args) {
+  deleteEvent(args.event)
 }
 
 function handleDeleteButtonClick() {
-  const filteredEvents = myEvents.value.filter((e) => e.id !== editedEvent.value.id)
-  myEvents.value = filteredEvents
+  deleteEvent(editedEvent.value)
   isAddEditPopupOpen.value = false
-  isSnackbarOpen.value = true
 }
 
 function handleEventColorClick(ev) {
+  selectedColor.value = eventColor.value
   colorPickerAnchor.value = ev.currentTarget
   isColorPickerOpen.value = true
 }
 
 function handleColorChange(ev) {
   const color = ev.currentTarget.getAttribute('data-value')
-  eventColor.value = color
   selectedColor.value = color
   if (!colorPicker.value.instance.s.buttons.length) {
     applySelectedColor(color)
@@ -390,7 +395,7 @@ function handleColorPickerClose() {
         <div
           v-if="i < 5"
           class="mds-crud-color-value"
-          :class="{ 'mds-crud-color-value-selected': eventColor === color }"
+          :class="{ 'mds-crud-color-value-selected': selectedColor === color }"
           :data-value="color"
           @click="handleColorChange($event)"
         >
@@ -406,7 +411,7 @@ function handleColorPickerClose() {
         <div
           v-if="i >= 5"
           class="mds-crud-color-value"
-          :class="{ 'mds-crud-color-value-selected': eventColor === color }"
+          :class="{ 'mds-crud-color-value-selected': selectedColor === color }"
           :data-value="color"
           @click="handleColorChange($event)"
         >
