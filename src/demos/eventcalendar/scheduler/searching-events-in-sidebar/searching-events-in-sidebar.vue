@@ -21,17 +21,25 @@ const displayResults = ref(false)
 
 const calInst = ref(null)
 const timer = ref(null)
+let lastRequest = 0
+let lastSearch = 0
 
 const calView = { scheduler: { type: 'week' } }
 const listView = { agenda: { type: 'year', size: 5 } }
 
 function handleInputChange(ev) {
   const searchText = ev.target.value
+  const search = ++lastSearch
 
   clearTimeout(timer.value)
   timer.value = setTimeout(() => {
     if (searchText.length > 0) {
       getJson('https://node.mobiscroll.com/trial/searchevents/?text=' + searchText, (data) => {
+        // Skip outdated results: only the last search counts
+        if (search !== lastSearch) {
+          return
+        }
+
         listEvents.value = data
         displayResults.value = true
       })
@@ -42,6 +50,7 @@ function handleInputChange(ev) {
 }
 
 function handlePageLoading(args) {
+  const request = ++lastRequest
   const start = formatDate('YYYY-MM-DD', args.viewStart)
   const end = formatDate('YYYY-MM-DD', args.viewEnd)
 
@@ -49,6 +58,11 @@ function handlePageLoading(args) {
     getJson(
       'https://node.mobiscroll.com/trial/searchevents/?start=' + start + '&end=' + end,
       (data) => {
+        // Skip outdated answers: only the last request counts
+        if (request !== lastRequest) {
+          return
+        }
+
         calEvents.value = data
       }
     )

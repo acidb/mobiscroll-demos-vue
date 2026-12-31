@@ -15,6 +15,7 @@ setOptions({
 
 const myEvents = ref([])
 const isToastOpen = ref(false)
+let lastRequest = 0
 const myResources = [
   { id: 1, name: 'Resource 1', color: '#FF5733' },
   { id: 2, name: 'Resource 2', color: '#33FF57' },
@@ -51,12 +52,18 @@ const myView = {
 }
 
 const handleVirtualLoading = (args) => {
+  const request = ++lastRequest
   const start = formatDate('YYYY-MM-DD', args.viewStart)
   const end = formatDate('YYYY-MM-DD', args.viewEnd)
 
   getJson(
     'https://node.mobiscroll.com/trial/load-data-scroll/?start=' + start + '&end=' + end,
     (data) => {
+      // Skip outdated answers: only the last request counts
+      if (request !== lastRequest) {
+        return
+      }
+
       myEvents.value = data.events
       isToastOpen.value = true
     }
@@ -70,7 +77,7 @@ const handleVirtualLoading = (args) => {
     :view="myView"
     :data="myEvents"
     :resources="myResources"
-    :onVirtualLoading="handleVirtualLoading"
+    @virtual-loading="handleVirtualLoading"
   />
   <MbscToast
     message="Loading events..."

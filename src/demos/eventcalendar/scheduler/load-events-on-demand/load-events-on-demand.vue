@@ -15,12 +15,14 @@ setOptions({
 const myEvents = ref([])
 const toastMessage = ref('')
 const isToastOpen = ref(false)
+let lastRequest = 0
 
 const myView = {
   scheduler: { type: 'day' }
 }
 
 function handlePageLoading(args) {
+  const request = ++lastRequest
   const year = args.month.getFullYear()
   const month = args.month.getMonth()
   const day = args.month.getDate()
@@ -33,6 +35,11 @@ function handlePageLoading(args) {
       '&day=' +
       day,
     (data) => {
+      // Skip outdated answers: only the last request counts
+      if (request !== lastRequest) {
+        return
+      }
+
       myEvents.value = data
       toastMessage.value = 'New events loaded'
       isToastOpen.value = true
