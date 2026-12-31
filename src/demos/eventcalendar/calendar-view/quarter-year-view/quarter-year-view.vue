@@ -65,6 +65,7 @@ onMounted(() => {
     :data="myEvents"
     :view="myView"
     :height="calHeight"
+    refDate="1970-01-01"
     :dragToCreate="true"
     :dragToMove="true"
     :dragToResize="true"

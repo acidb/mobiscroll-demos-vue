@@ -2423,8 +2423,8 @@ function groupEventsByClientQuarter(events) {
 
   // Create grouped events
   groups.forEach((groupData, groupKey) => {
-    const periodEvents = [...groupData.events].sort((a, b) =>
-      a.start < b.start ? -1 : a.start > b.start ? 1 : 0
+    const periodEvents = [...groupData.events].sort(
+      (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()
     )
 
     const resourceList = groupBy.value === 'assignee' ? assigneeResources : typeResources
@@ -2432,7 +2432,7 @@ function groupEventsByClientQuarter(events) {
     const eventIds = periodEvents.map((e) => e.id).join('-')
     const earliestStart = periodEvents[0].start
     const latestEnd = periodEvents.reduce(
-      (latest, e) => (e.end > latest ? e.end : latest),
+      (latest, e) => (new Date(e.end).getTime() > new Date(latest).getTime() ? e.end : latest),
       periodEvents[0].end
     )
     const newId = `group-${groupKey}-${eventIds}`
@@ -2637,7 +2637,7 @@ function getDetailInfo(event) {
       typeDotColor = typeObj.color
     }
   } else {
-    const employee = assigneeResources.find((r) => r.id === event.assignee)
+    const employee = assigneeResources.find((r) => r.id === (event.assignee ?? event.resource))
     if (employee) {
       detailText = employee.name
       avatarUrl = employee.img

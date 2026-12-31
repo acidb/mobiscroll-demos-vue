@@ -288,7 +288,7 @@ onMounted(() => {
 </template>
 
 <style>
-.md-bulk-operations {
+.md-bulk-operations-border {
   border-left: 1px solid #ccc;
 }
 
