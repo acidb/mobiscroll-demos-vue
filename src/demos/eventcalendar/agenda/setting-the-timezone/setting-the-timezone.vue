@@ -1,5 +1,5 @@
 <script setup>
-import { dayjsTimezone, MbscEventcalendar, setOptions } from '@mobiscroll/vue'
+import { dayjsTimezone, MbscEventcalendar, setOptions /* localeImport */ } from '@mobiscroll/vue'
 import dayjs from 'dayjs'
 import timezone from 'dayjs/plugin/timezone'
 import utc from 'dayjs/plugin/utc'

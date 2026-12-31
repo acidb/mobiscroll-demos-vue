@@ -17,7 +17,7 @@ const mySelectedDate = ref(new Date())
 const dayView = {
   timeline: { type: 'day' }
 }
-const myResoruces = [
+const myResources = [
   { id: 1, name: 'Resource 1', color: 'red' },
   { id: 2, name: 'Resource 2', color: 'orange' },
   { id: 3, name: 'Resource 3', color: 'blue' }
@@ -49,8 +49,8 @@ onMounted(() => {
       <MbscEventcalendar
         :view="dayView"
         :data="myEvents"
-        :resources="myResoruces"
         :selectedDate="mySelectedDate"
+        :resources="myResources"
         @selected-date-change="handleSelectedDateChange"
       />
     </div>

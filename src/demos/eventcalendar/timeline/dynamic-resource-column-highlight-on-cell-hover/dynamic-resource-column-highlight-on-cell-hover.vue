@@ -1,5 +1,10 @@
 <script setup>
-import { formatDate, MbscEventcalendar, MbscPopup, setOptions } from '@mobiscroll/vue'
+import {
+  formatDate,
+  MbscEventcalendar,
+  MbscPopup,
+  setOptions /* localeImport */
+} from '@mobiscroll/vue'
 import { ref } from 'vue'
 import { dyndatetime } from '../../../../dyndatetime'
 

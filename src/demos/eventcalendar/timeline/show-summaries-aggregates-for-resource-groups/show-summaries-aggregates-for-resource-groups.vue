@@ -742,6 +742,9 @@ const myEvents = ref([
   //</hide-comment>
 ])
 
+const minDate = dyndatetime('y,m,d-7')
+const maxDate = dyndatetime('y,m,d+6')
+
 const myView = {
   timeline: {
     type: 'week',
@@ -924,8 +927,8 @@ function handleEventDeleted(args, inst) {
 <template>
   <MbscEventcalendar
     cssClass="mds-aggregates"
-    :min="dyndatetime('y,m,d-7')"
-    :max="dyndatetime('y,m,d+6')"
+    :min="minDate"
+    :max="maxDate"
     :clickToCreate="true"
     :data="eventsWithSummaries"
     :dragToCreate="false"

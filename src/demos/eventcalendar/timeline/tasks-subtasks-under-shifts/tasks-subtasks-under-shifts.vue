@@ -72,7 +72,6 @@ const myEvents = ref([
     order: 2,
     cssClass: 'mds-task-subtask'
   },
-  //<hidden>
   {
     id: 2,
     start: dyndatetime('y,m,d,11'),
@@ -1844,7 +1843,7 @@ const handelEventUpdateFailed = (args) => {
   >
     <template #timelineEventContent="args">
       {{ args.title }}
-      <span className="mds-task-hours">
+      <span class="mds-task-hours">
         -
         {{
           (+args.endDate - +args.startDate) / 3600000 +

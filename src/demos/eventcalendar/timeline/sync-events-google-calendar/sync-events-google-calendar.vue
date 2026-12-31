@@ -54,7 +54,10 @@ const myView = {
 }
 
 function onError(resp) {
-  toastMessage.value = resp.error ? resp.error : resp.result.error.message
+  toastMessage.value =
+    typeof resp === 'string'
+      ? resp
+      : resp?.error || resp?.result?.error?.message || 'An error occurred'
   isToastOpen.value = true
 }
 
@@ -212,8 +215,6 @@ function handleEventDelete(args) {
             isToastOpen.value = true
           })
           .catch(onError)
-      } else {
-        myEvents.value = [...myEvents.value]
       }
     }
     isConfirmOpen.value = true
@@ -294,6 +295,7 @@ onMounted(() => {
 
   const onSignedOut = () => {
     isLoggedIn.value = false
+    isEditable.value = false
     myCalendars.value = []
     calendarIds.value = []
     calendarData.value = {}
@@ -326,11 +328,12 @@ onMounted(() => {
       :dragToCreate="isEditable"
       :dragToMove="isEditable"
       :dragToResize="isEditable"
+      :dragBetweenResources="false"
       :selectedDate="mySelectedDate"
       @page-loading="handlePageLoading"
       @event-create="handleEventCreate"
       @event-update="handleEventUpdate"
-      @event-deleted="handleEventDelete"
+      @event-delete="handleEventDelete"
       @selected-date-change="handleSelectedDateChange"
     >
       <template #header>

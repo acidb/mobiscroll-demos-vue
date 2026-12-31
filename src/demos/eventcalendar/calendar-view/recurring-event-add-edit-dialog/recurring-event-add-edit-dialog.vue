@@ -62,6 +62,7 @@ const days = [
   }
 ]
 const ordinalList = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth' }
+const calRef = ref(null)
 const popupEventTitle = ref('')
 const popupEventDescription = ref('')
 const popupEventAllDay = ref(true)
@@ -321,7 +322,11 @@ const recurringEditButtons = [
         // Update event
         let newEventList = [...myEvents.value]
         const index = newEventList.findIndex((x) => x.id === events.updatedEvent.id)
-        newEventList[index] = events.updatedEvent
+        if (isWholeSeries()) {
+          newEventList.splice(index, 1)
+        } else {
+          newEventList[index] = events.updatedEvent
+        }
 
         // Add new event
         if (events.newEvent) {
@@ -345,9 +350,36 @@ function getWeekDayNum(date) {
   return Math.ceil(date.getDate() / 7)
 }
 
+// Returns the last day of a series, an end before the event's time leaves that day out
+function getLastDay(until, start) {
+  const d = new Date(until)
+  d.setHours(
+    d.getHours() - start.getHours(),
+    d.getMinutes() - start.getMinutes(),
+    d.getSeconds() - start.getSeconds()
+  )
+  return d
+}
+
+// Without an earlier event, this and the following events are the whole series
+function isWholeSeries() {
+  const seriesStart = new Date(originalRecurringEvent.value.start)
+  const start = new Date(eventOccurrence.value.start)
+  return (
+    recurringEditMode.value === 'following' &&
+    // A series without a start date has earlier events too
+    seriesStart <= start &&
+    !calRef.value.instance
+      .getEvents(seriesStart, start)
+      .some(
+        (event) => event.id === originalRecurringEvent.value.id && new Date(event.start) < start
+      )
+  )
+}
+
 function deleteRecurringEvent() {
   const event = tempEvent.value
-  if (recurringEditMode.value === 'all') {
+  if (recurringEditMode.value === 'all' || isWholeSeries()) {
     deleteEvent(event)
   } else {
     const updatedEvent = { ...originalRecurringEvent.value }
@@ -434,7 +466,8 @@ function getCustomRule() {
 
       switch (condition.value) {
         case 'until':
-          recurringRule.until = untilDate.value
+          // The last day is included
+          recurringRule.until = untilDate.value && untilDate.value + 'T23:59:59'
           break
         case 'count':
           recurringRule.count = occurrences.value
@@ -575,8 +608,9 @@ function updateCustomForm() {
       }
 
       if (rec.until) {
-        untilDate.value = rec.until
-        customText += ' until ' + formatDate('MMMM D, YYYY', new Date(untilDate.value))
+        const lastDay = getLastDay(rec.until, new Date(tempEvent.value.start))
+        untilDate.value = formatDate('YYYY-MM-DD', lastDay)
+        customText += ' until ' + formatDate('MMMM D, YYYY', lastDay)
       } else if (rec.count) {
         customText += ', ' + occurrences.value + ' times'
       }
@@ -762,6 +796,7 @@ onMounted(() => {
 
 <template>
   <MbscEventcalendar
+    ref="calRef"
     :view="myView"
     :data="myEvents"
     clickToCreate="double"
@@ -910,6 +945,7 @@ onMounted(() => {
                     display="anchored"
                     :touchUi="false"
                     dateFormat="YYYY-MM-DD"
+                    returnFormat="iso8601"
                     v-model="untilDate"
                     inputStyle="outline"
                   />

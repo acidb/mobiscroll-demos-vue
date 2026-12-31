@@ -142,7 +142,6 @@ function handleEventUpdate(args) {
         outlookCalendarSync
           .updateEvent(calendarId, event)
           .then(() => {
-            myEvents.value = myEvents.value.filter((item) => item.id !== event.id)
             toastMessage.value =
               'Event updated on "' + calendarData.value[calendarId].name + '" calendar'
             isToastOpen.value = true
@@ -235,6 +234,7 @@ onMounted(() => {
 
   const onSignedOut = () => {
     isLoggedIn.value = false
+    isEditable.value = false
     myCalendars.value = []
     calendarIds.value = []
     calendarData.value = {}
@@ -278,6 +278,7 @@ onMounted(() => {
             <MbscSwitch label="Enable editing" v-model="isEditable" />
           </div>
           <div class="mbsc-form-group-inset md-sync-events-outlook-inset">
+            <div class="mbsc-form-group-title">My Calendars</div>
             <template v-for="cal in myCalendars" :key="cal.id">
               <MbscSwitch
                 :label="cal.name"
@@ -308,7 +309,7 @@ onMounted(() => {
         @page-loading="handlePageLoading"
         @event-create="handleEventCreate"
         @event-update="handleEventUpdate"
-        @event-deleted="handleEventDelete"
+        @event-delete="handleEventDelete"
       >
         <template #header>
           <MbscCalendarNav />
@@ -347,6 +348,7 @@ onMounted(() => {
 
 <style>
 .md-sync-events-outlook-cont.mbsc-page {
+  position: relative;
   display: flex;
   height: 600px;
 }
