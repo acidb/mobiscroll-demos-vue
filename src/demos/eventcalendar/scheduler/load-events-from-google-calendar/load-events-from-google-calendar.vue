@@ -24,6 +24,7 @@ const myEvents = ref([])
 const isLoading = ref(false)
 const firstDay = ref(null)
 const lastDay = ref(null)
+let lastRequest = 0
 const toastMessage = ref('')
 const isToastOpen = ref(false)
 const calendarView = ref('week')
@@ -40,16 +41,25 @@ function onError(resp) {
 }
 
 function loadEvents() {
+  const request = ++lastRequest
+
   isLoading.value = true
   googleCalendarSync
     .getEvents(CALENDAR_ID, firstDay.value, lastDay.value)
     .then((resp) => {
+      // Skip outdated answers: only the last request counts
+      if (request !== lastRequest) {
+        return
+      }
+
       isLoading.value = false
       myEvents.value = resp
     })
     .catch((error) => {
-      isLoading.value = false
-      onError(error)
+      if (request === lastRequest) {
+        isLoading.value = false
+        onError(error)
+      }
     })
 }
 

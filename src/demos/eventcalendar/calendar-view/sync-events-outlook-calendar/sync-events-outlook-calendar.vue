@@ -29,6 +29,8 @@ const calendarIds = ref([])
 const myCalendars = ref([])
 const startDate = ref(null)
 const endDate = ref(null)
+let lastRequest = 0
+let lastSession = 0
 const debounce = ref(null)
 const calendarData = ref({})
 const primaryCalendarId = ref('')
@@ -53,23 +55,38 @@ function onError(resp) {
   isToastOpen.value = true
 }
 
+function loadEvents() {
+  const request = ++lastRequest
+
+  isLoading.value = true
+  // An error that getEvents() throws at once goes to the same catch
+  Promise.resolve()
+    .then(() => outlookCalendarSync.getEvents(calendarIds.value, startDate.value, endDate.value))
+    .then((events) => {
+      // Skip outdated answers: only the last request counts
+      if (request !== lastRequest) {
+        return
+      }
+
+      isLoading.value = false
+      // Leave out the calendars that were switched off in the meantime
+      myEvents.value = events.filter((event) => calendarIds.value.includes(event.outlookCalendarId))
+    })
+    .catch((error) => {
+      if (request === lastRequest) {
+        isLoading.value = false
+        onError(error)
+      }
+    })
+}
+
 function toggleCalendars(ev, calendarId) {
   const checked = ev.target.checked
   calendarData.value[calendarId].checked = checked
 
   if (checked) {
-    isLoading.value = true
     calendarIds.value = [...calendarIds.value, calendarId]
-    outlookCalendarSync
-      .getEvents([calendarId], startDate.value, endDate.value)
-      .then((events) => {
-        isLoading.value = false
-        myEvents.value = [...myEvents.value, ...events]
-      })
-      .catch((error) => {
-        isLoading.value = false
-        onError(error)
-      })
+    loadEvents()
   } else {
     calendarIds.value = calendarIds.value.filter((id) => id !== calendarId)
     myEvents.value = myEvents.value.filter((item) => item.outlookCalendarId !== calendarId)
@@ -95,18 +112,8 @@ function handlePageLoading(args) {
   startDate.value = args.viewStart
   endDate.value = args.viewEnd
   debounce.value = setTimeout(() => {
-    if (outlookCalendarSync.isSignedIn()) {
-      isLoading.value = true
-      outlookCalendarSync
-        .getEvents(calendarIds.value, startDate.value, endDate.value)
-        .then((events) => {
-          isLoading.value = false
-          myEvents.value = events
-        })
-        .catch((error) => {
-          isLoading.value = false
-          onError(error)
-        })
+    if (calendarIds.value.length) {
+      loadEvents()
     }
   }, 200)
 }
@@ -114,10 +121,16 @@ function handlePageLoading(args) {
 function handleEventCreate(args) {
   if (outlookCalendarSync.isSignedIn()) {
     const event = args.event
+    const session = lastSession
 
     outlookCalendarSync
       .addEvent(primaryCalendarId.value, event)
       .then((newEvent) => {
+        // Skip the answer after a log-out
+        if (session !== lastSession) {
+          return
+        }
+
         newEvent.color = event.color
         myEvents.value = [...myEvents.value.filter((item) => item.id !== event.id), newEvent]
         toastMessage.value =
@@ -139,19 +152,23 @@ function handleEventUpdate(args) {
       const event = args.event
       if (result) {
         const calendarId = event.outlookCalendarId
+        const session = lastSession
         outlookCalendarSync
           .updateEvent(calendarId, event)
           .then(() => {
+            // Skip the answer after a log-out
+            if (session !== lastSession) {
+              return
+            }
+
             toastMessage.value =
               'Event updated on "' + calendarData.value[calendarId].name + '" calendar'
             isToastOpen.value = true
           })
           .catch((error) => {
-            myEvents.value = myEvents.value.filter((item) => item.id !== event.id)
-            myEvents.value = [
-              ...myEvents.value.filter((item) => item.id !== event.id),
-              args.oldEvent
-            ]
+            myEvents.value = myEvents.value.map((item) =>
+              item.id === event.id ? args.oldEvent : item
+            )
             onError(error)
           })
       } else {
@@ -170,9 +187,15 @@ function handleEventDelete(args) {
       if (result) {
         const event = args.event
         const calendarId = event.outlookCalendarId
+        const session = lastSession
         outlookCalendarSync
           .deleteEvent(calendarId, event)
           .then(() => {
+            // Skip the answer after a log-out
+            if (session !== lastSession) {
+              return
+            }
+
             myEvents.value = myEvents.value.filter((item) => item.id !== event.id)
             toastMessage.value =
               'Event deleted from "' + calendarData.value[calendarId].name + '" calendar'
@@ -197,10 +220,17 @@ function handleConfirmClose(result) {
 
 onMounted(() => {
   function onSignedIn() {
+    const session = ++lastSession
+
     isLoggedIn.value = true
     outlookCalendarSync
       .getCalendars()
       .then((calendars) => {
+        // Skip the answer after a log-out
+        if (session !== lastSession) {
+          return
+        }
+
         calendars.sort((c) => (c.isDefaultCalendar ? -1 : 1))
 
         const calData = {}
@@ -218,21 +248,21 @@ onMounted(() => {
         primaryCalendarId.value = primaryCalId
         calendarData.value = calData
         myCalendars.value = calendars
-        isLoading.value = true
 
-        return outlookCalendarSync.getEvents([primaryCalId], startDate.value, endDate.value)
-      })
-      .then((events) => {
-        myEvents.value = events
-        isLoading.value = false
+        loadEvents()
       })
       .catch((error) => {
-        isLoading.value = false
-        onError(error)
+        if (session === lastSession) {
+          onError(error)
+        }
       })
   }
 
   const onSignedOut = () => {
+    // The answers of running requests are outdated too
+    ++lastRequest
+    ++lastSession
+    isLoading.value = false
     isLoggedIn.value = false
     isEditable.value = false
     myCalendars.value = []

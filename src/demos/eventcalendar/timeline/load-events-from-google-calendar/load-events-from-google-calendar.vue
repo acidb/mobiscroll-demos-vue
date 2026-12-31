@@ -51,6 +51,7 @@ const calendarIds = calendars.map((cal) => cal.id)
 const myEvents = ref([])
 const firstDay = ref(null)
 const lastDay = ref(null)
+let lastRequest = 0
 const toastMessage = ref('')
 const isToastOpen = ref(false)
 const myView = ref({
@@ -69,15 +70,26 @@ function onError(resp) {
 }
 
 function loadEvents() {
+  const request = ++lastRequest
+
   googleCalendarSync
     .getEvents(calendarIds, firstDay.value, lastDay.value)
     .then((resp) => {
+      // Skip outdated answers: only the last request counts
+      if (request !== lastRequest) {
+        return
+      }
+
       resp.forEach((event) => {
         event.resource = event.googleCalendarId
       })
       myEvents.value = resp
     })
-    .catch(onError)
+    .catch((error) => {
+      if (request === lastRequest) {
+        onError(error)
+      }
+    })
 }
 
 function handleToastClose() {

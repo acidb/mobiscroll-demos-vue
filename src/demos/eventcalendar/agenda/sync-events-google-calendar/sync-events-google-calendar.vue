@@ -34,6 +34,8 @@ const toastMessage = ref('')
 const buttonRef = ref()
 const startDate = ref()
 const endDate = ref()
+let lastRequest = 0
+let lastSession = 0
 const timer = ref()
 
 function handleError(resp) {
@@ -49,20 +51,33 @@ function handlePageLoading(args) {
   startDate.value = args.viewStart
   endDate.value = args.viewEnd
   timer.value = setTimeout(() => {
-    if (googleCalendarSync.isSignedIn()) {
-      isLoading.value = true
-      googleCalendarSync
-        .getEvents(calendarIds.value, startDate.value, endDate.value)
-        .then((events) => {
-          myEvents.value = events
-          isLoading.value = false
-        })
-        .catch((error) => {
-          isLoading.value = false
-          handleError(error)
-        })
+    if (calendarIds.value.length) {
+      loadEvents()
     }
   }, 200)
+}
+
+function loadEvents() {
+  const request = ++lastRequest
+
+  isLoading.value = true
+  googleCalendarSync
+    .getEvents(calendarIds.value, startDate.value, endDate.value)
+    .then((events) => {
+      // Skip outdated answers: only the last request counts
+      if (request !== lastRequest) {
+        return
+      }
+
+      myEvents.value = events
+      isLoading.value = false
+    })
+    .catch((error) => {
+      if (request === lastRequest) {
+        isLoading.value = false
+        handleError(error)
+      }
+    })
 }
 
 function toggleCalendar(ev, calendarId) {
@@ -73,21 +88,7 @@ function toggleCalendar(ev, calendarId) {
   } else {
     calendarIds.value = calendarIds.value.filter((id) => id !== calendarId)
   }
-  if (calendarIds.value.length === 0) {
-    myEvents.value = []
-    return
-  }
-  isLoading.value = true
-  googleCalendarSync
-    .getEvents(calendarIds.value, startDate.value, endDate.value)
-    .then((events) => {
-      isLoading.value = false
-      myEvents.value = events
-    })
-    .catch((error) => {
-      isLoading.value = false
-      handleError(error)
-    })
+  loadEvents()
 }
 
 function openPopup() {
@@ -111,10 +112,17 @@ function signOut() {
 
 onMounted(() => {
   function onSignedIn() {
+    const session = ++lastSession
+
     isLoggedIn.value = true
     googleCalendarSync
       .getCalendars()
       .then((calendars) => {
+        // Skip the answer after a log-out
+        if (session !== lastSession) {
+          return
+        }
+
         const newCalendarIds = []
         const newCalendarData = {}
 
@@ -128,21 +136,21 @@ onMounted(() => {
         calendarIds.value = newCalendarIds
         calendarData.value = newCalendarData
         myCalendars.value = calendars
-        isLoading.value = true
 
-        return googleCalendarSync.getEvents(newCalendarIds, startDate.value, endDate.value)
-      })
-      .then((events) => {
-        myEvents.value = events
-        isLoading.value = false
+        loadEvents()
       })
       .catch((error) => {
-        isLoading.value = false
-        handleError(error)
+        if (session === lastSession) {
+          handleError(error)
+        }
       })
   }
 
   const onSignedOut = () => {
+    // The answers of running requests are outdated too
+    ++lastRequest
+    ++lastSession
+    isLoading.value = false
     calendarIds.value = []
     calendarData.value = {}
     isLoggedIn.value = false

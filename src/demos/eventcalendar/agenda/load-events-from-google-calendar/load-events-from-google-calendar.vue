@@ -32,6 +32,7 @@ const toastMessage = ref('')
 
 const firstDay = ref()
 const lastDay = ref()
+let lastRequest = 0
 
 function handleError(resp) {
   toastMessage.value =
@@ -42,16 +43,25 @@ function handleError(resp) {
 }
 
 function loadEvents() {
+  const request = ++lastRequest
+
   isLoading.value = true
   googleCalendarSync
     .getEvents(CALENDAR_ID, firstDay.value, lastDay.value)
     .then((resp) => {
+      // Skip outdated answers: only the last request counts
+      if (request !== lastRequest) {
+        return
+      }
+
       myEvents.value = resp
       isLoading.value = false
     })
     .catch((error) => {
-      isLoading.value = false
-      handleError(error)
+      if (request === lastRequest) {
+        isLoading.value = false
+        handleError(error)
+      }
     })
 }
 
