@@ -15,7 +15,6 @@ setOptions({
 const myEvents = ref([])
 const toastMessage = ref('')
 const isToastOpen = ref(false)
-let lastRequest = 0
 
 const myView = {
   calendar: { type: 'month' },
@@ -23,18 +22,12 @@ const myView = {
 }
 
 function handlePageLoading(args) {
-  const request = ++lastRequest
   const year = args.month.getFullYear()
   const month = args.month.getMonth()
 
   getJson(
     'https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
     (data) => {
-      // Skip outdated answers: only the last request counts
-      if (request !== lastRequest) {
-        return
-      }
-
       myEvents.value = data
       toastMessage.value = 'New events loaded'
       isToastOpen.value = true

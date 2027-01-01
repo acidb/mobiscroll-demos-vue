@@ -42,7 +42,6 @@ const myResources = ref([
   { id: 25, name: 'Resource 25' }
 ])
 const isToastOpen = ref(false)
-let lastRequest = 0
 
 const myView = {
   timeline: {
@@ -52,7 +51,6 @@ const myView = {
 }
 
 const handleVirtualLoading = (args) => {
-  const request = ++lastRequest
   const start = formatDate('YYYY-MM-DD', args.viewStart)
   const end = formatDate('YYYY-MM-DD', args.viewEnd)
   const isEndLoaded = myResources.value[myResources.value.length - 1].id > args.resourceEnd
@@ -73,11 +71,6 @@ const handleVirtualLoading = (args) => {
       '&load=' +
       (!isEndLoaded ? args.resourceEnd : 0),
     (data) => {
-      // Skip outdated answers: only the last request counts
-      if (request !== lastRequest) {
-        return
-      }
-
       if (data.resources) {
         myResources.value = [...myResources.value, ...data.resources]
       }
