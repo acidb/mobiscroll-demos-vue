@@ -305,7 +305,9 @@ const handleProgressArrowMouseDown = (e) => {
 
     const eventId = progressArrow.dataset.eventId
     const eventToUpdate = myEvents.value.find((event) => event.id === eventId)
-    eventToUpdate.progress = newProgress
+    if (newProgress !== undefined) {
+      eventToUpdate.progress = newProgress
+    }
 
     setTimeout(() => {
       isDraggingProgress = false
