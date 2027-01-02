@@ -450,6 +450,7 @@ function saveReorder() {
 function cancelReorder() {
   isReorder.value = false
   myResources.value = [...myResources.value]
+  tempResources.value = myResources.value
   myView.value = {
     timeline: {
       type: 'month',
