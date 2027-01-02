@@ -221,6 +221,8 @@ function handleFailed(event) {
 function handleEventDelete(args) {
   toastMessage.value = args.event.title + ' unscheduled'
   isToastOpen.value = true
+  args.event.unscheduled = true
+  myAppointments.value = [...myAppointments.value, args.event]
 }
 
 function handleEventDragEnter() {
@@ -240,12 +242,7 @@ function handleEventDragLeave() {
   myColors.value = []
 }
 
-function handleItemDrop(args) {
-  if (args.data) {
-    const event = args.data
-    event.unscheduled = true
-    myAppointments.value = [...myAppointments.value, event]
-  }
+function handleItemDrop() {
   contBg.value = ''
 }
 
