@@ -1126,7 +1126,7 @@ function findResourceById(id) {
   return null
 }
 
-function findFirstSlot(draggedEvent) {
+function fitIntoTimeWindow(draggedEvent) {
   const now = new Date()
   const minStart = new Date(now.getTime() + 2 * 60 * 60 * 1000)
   const windowStart = new Date(draggedEvent.pickup[0])
@@ -1285,7 +1285,7 @@ function onEventCreated(args) {
 
 function onEventCreateFailed(args) {
   const draggedEvent = args.event
-  const slot = findFirstSlot(draggedEvent)
+  const slot = fitIntoTimeWindow(draggedEvent)
   if (slot) {
     draggedEvent.start = slot.start
     draggedEvent.end = slot.end
@@ -1296,15 +1296,15 @@ function onEventCreateFailed(args) {
         resource: draggedEvent.resource
       })
     )
-    showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' added to first available slot')
+    showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' added within its time window')
   } else {
-    showToast('No available slot found for ' + draggedEvent.from + ' → ' + draggedEvent.to)
+    showToast('No room in the time window for ' + draggedEvent.from + ' → ' + draggedEvent.to)
   }
 }
 
 function onEventUpdateFailed(args) {
   const draggedEvent = args.event
-  const slot = findFirstSlot(draggedEvent)
+  const slot = fitIntoTimeWindow(draggedEvent)
   if (slot) {
     draggedEvent.start = slot.start
     draggedEvent.end = slot.end
@@ -1317,7 +1317,7 @@ function onEventUpdateFailed(args) {
         resource: draggedEvent.resource
       })
     )
-    showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' moved to first available slot')
+    showToast(draggedEvent.from + ' → ' + draggedEvent.to + ' moved within its time window')
   } else {
     const originalEvent = args.oldEvent
     setTimeout(() =>
@@ -1326,14 +1326,14 @@ function onEventUpdateFailed(args) {
         resource: originalEvent.resource
       })
     )
-    showToast('No available slot found for ' + draggedEvent.from + ' → ' + draggedEvent.to)
+    showToast('No room in the time window for ' + draggedEvent.from + ' → ' + draggedEvent.to)
   }
 }
 
 function onEventDragStart(args) {
   const resourceToNavigate = invalidateResources(args.event)
   if (!args.event.resource) {
-    if (resourceToNavigate && findFirstSlot(args.event)) {
+    if (resourceToNavigate && fitIntoTimeWindow(args.event)) {
       calendarInst.value?.instance?.navigateToEvent({
         start: args.event.start,
         resource: resourceToNavigate
