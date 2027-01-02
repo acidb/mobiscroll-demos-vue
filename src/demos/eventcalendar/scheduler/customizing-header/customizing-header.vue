@@ -59,6 +59,10 @@ function changeView() {
   }
 }
 
+function handleSelectedDateChange(args) {
+  currentDate.value = args.date
+}
+
 onMounted(() => {
   getJson('https://node.mobiscroll.com/trial/events/?vers=5', (events) => {
     myEvents.value = events
@@ -72,6 +76,7 @@ onMounted(() => {
     :view="calView"
     :selectedDate="currentDate"
     className="md-custom-header"
+    @selected-date-change="handleSelectedDateChange"
   >
     <template #header>
       <MbscCalendarNav className="md-custom-header-nav"></MbscCalendarNav>

@@ -44,6 +44,10 @@ function nextPage() {
   currentDate.value = new Date(currentDate.value.getFullYear(), currentDate.value.getMonth() + 1, 1)
 }
 
+function handleSelectedDateChange(args) {
+  currentDate.value = args.date
+}
+
 onMounted(() => {
   getJson('https://node.mobiscroll.com/trial/events/?vers=5', (events) => {
     myEvents.value = events
@@ -52,7 +56,12 @@ onMounted(() => {
 </script>
 
 <template>
-  <MbscEventcalendar :data="myEvents" :selectedDate="currentDate" :view="myView">
+  <MbscEventcalendar
+    :data="myEvents"
+    :selectedDate="currentDate"
+    :view="myView"
+    @selected-date-change="handleSelectedDateChange"
+  >
     <template #header>
       <MbscCalendarNav className="mds-custom-header-nav"></MbscCalendarNav>
       <div class="mbsc-flex mbsc-flex-1-0 mbsc-justify-content-center">
