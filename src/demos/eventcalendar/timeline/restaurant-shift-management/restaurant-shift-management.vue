@@ -1934,6 +1934,11 @@ function getShiftsNrs(date, slotId) {
   return shiftList
 }
 
+function isFourthShown(shiftList, index) {
+  // Groups without shifts are not shown
+  return shiftList[index] > 0 && shiftList.slice(0, index + 1).filter(Boolean).length === 4
+}
+
 function checkboxChange(ev) {
   const value = +ev.target.value
   const checked = ev.target.checked
@@ -1957,7 +1962,7 @@ function checkboxChange(ev) {
 }
 
 function isDouble(event, inst) {
-  const date = event.start.setHours(0)
+  const date = new Date(event.start).setHours(0)
   const events = inst.getEvents(date)
   const ev = events.find(
     (e) =>
@@ -2074,7 +2079,7 @@ function handleViewChange() {
                     {{ shift }}
                   </span>
                 </div>
-                <br v-if="i === 3" />
+                <br v-if="isFourthShown(shifts.list, i)" />
               </template>
             </div>
           </template>

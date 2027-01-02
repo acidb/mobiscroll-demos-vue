@@ -310,15 +310,16 @@ const handleEventUpdate = (args) => {
         if (+event.start === +new Date(sh.start)) {
           shouldReturn = true
         }
-        sh.resource = draggedEventResource.value
-        conflicts[i] = sh
+        conflicts[i] = { ...sh, resource: draggedEventResource.value }
       } else {
-        sh.start = draggedEventStart.value
-        sh.end = draggedEventEnd.value
         const start = new Date(draggedEventStart.value)
-        sh.title = getTitle(start.getHours())
-        sh.color = getColor(start.getHours())
-        conflicts[i] = sh
+        conflicts[i] = {
+          ...sh,
+          start: draggedEventStart.value,
+          end: draggedEventEnd.value,
+          title: getTitle(start.getHours()),
+          color: getColor(start.getHours())
+        }
       }
     })
     if (shouldReturn) {

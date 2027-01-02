@@ -756,7 +756,7 @@ function handleShiftDeleteClick() {
     </div>
   </MbscPopup>
   <MbscSnackbar
-    message="Event deleted"
+    message="Shift deleted"
     :button="snackbarButton"
     :isOpen="isSnackbarOpen"
     @close="isSnackbarOpen = false"
